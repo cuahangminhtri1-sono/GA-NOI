@@ -120,7 +120,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
 .pwa-ok:active{transform:scale(.98)}
 </style>
 <style id="gnp-css">
-/* ═════ [GNP8] GÀ NÒI QT BẢN BÁN — cổng tài khoản (đăng nhập · dùng thử · gia hạn) · màu theo app (nền tối, cam) ═════ */
+/* ═════ [GNP9] GÀ NÒI QT BẢN BÁN — cổng tài khoản (đăng nhập · dùng thử · gia hạn) · màu theo app (nền tối, cam) ═════ */
 #gnp-gate,#gnp-mask,#gnp-bar,#gnp-toast,#gnp-acc{--g-bg:#0A0A0F;--g-sf:#13131C;--g-sf2:#1B1B27;--g-ln:#2C2C3B;--g-ink:#F2F2F6;--g-mu:#9C9CAD;--g-ac:#FF4500;--g-ac2:#FF8C00;--g-ok:#22C55E;--g-vg:#FFB347;--g-do:#EF4444}
 #gnp-gate{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:var(--g-bg);color:var(--g-ink);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,sans-serif;font-size:15px;line-height:1.45;text-align:left}
 #gnp-gate.gnp-on{display:block}
@@ -209,7 +209,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
 </style>
 </head>
 <body>
-<!-- ═════ [GNP8] GÀ NÒI QT BẢN BÁN — CỔNG TÀI KHOẢN: che app cho tới khi biết chắc tài khoản còn hạn ═════ -->
+<!-- ═════ [GNP9] GÀ NÒI QT BẢN BÁN — CỔNG TÀI KHOẢN: che app cho tới khi biết chắc tài khoản còn hạn ═════ -->
 <div id="gnp-gate" class="gnp-on" role="dialog" aria-modal="true" aria-label="Tài khoản Gà Nòi QT"><div class="gnp-box"><div class="gnp-logo">GÀ NÒI <i>QT</i></div><div id="gnp-body"><p class="gnp-mo">Đang mở…</p></div></div></div>
 <script>(function(){
   'use strict';
@@ -5059,10 +5059,10 @@ if(D.readyState === 'loading') D.addEventListener('DOMContentLoaded', khoiDong);
 </script>
 <!-- ===== HẾT PHẦN NHẮC LỊCH ===== -->
 
-<!-- ═════ [GNP8] GÀ NÒI QT BẢN BÁN — tài khoản · dùng thử · gia hạn · tin từ xa · hộp thư hỗ trợ (chỉ thêm, không sửa dòng nào của app) ═════ -->
+<!-- ═════ [GNP9] GÀ NÒI QT BẢN BÁN — tài khoản · dùng thử · gia hạn · tin từ xa · hộp thư hỗ trợ (chỉ thêm, không sửa dòng nào của app) ═════ -->
 <script type="module">
 /* ══════════════════════════════════════════════════════════════════════════════════════════
-   GÀ NÒI QT BẢN BÁN — CỔNG TÀI KHOẢN (bản 2026-11-20-GNP8)
+   GÀ NÒI QT BẢN BÁN — CỔNG TÀI KHOẢN (bản 2026-11-26-GNP9)
    Ghép với app Quản Trị y như Sổ Nợ, Cân Gà Pro — chung Firebase so-no-cc57a:
      • Giấy phép   accounts/{uid}/lic/ganoi        (dùng thử tự mở · Quản Trị gia hạn / khoá / vĩnh viễn)
      • Khoá thử    trialKeys/{hộp thư thật}         (mỗi hộp thư dùng thử 1 lần — Rules VÁ LỖ Z3/Z6/Z7)
@@ -5084,7 +5084,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__gnpChay = true;
-const APP = "ganoi", TEN = "Gà Nòi QT", APP_VER = "2026-11-20-GNP8";
+const APP = "ganoi", TEN = "Gà Nòi QT", APP_VER = "2026-11-26-GNP9";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -5290,6 +5290,7 @@ function huongDan(mo){
     + "<p><b>📴 Mất mạng:</b> đã kiểm tra hạn dùng thì mất mạng vẫn tra lịch, tính liều, cân gà bình thường. Cứ 7 ngày cần nối mạng 1 lần để app kiểm tra lại. Đừng chỉnh lùi ngày giờ điện thoại — app sẽ khoá lại.</p>"
     + "<p><b>🔔 Thông báo nhắc lịch:</b> chỉ báo trong thời gian tài khoản còn hạn. Gia hạn xong mở app (có mạng) một lần là lịch được gửi lại cho máy chủ.</p>"
     + "<p><b>💾 Dữ liệu:</b> đàn gà, ngày vào chuồng, phiếu cân nằm trên điện thoại này. Hết hạn hay đăng xuất <b>không mất</b> dữ liệu — gia hạn / đăng nhập lại là thấy y như cũ.</p>"
+    + "<p><b>🌐 Mở bằng Chrome / Safari:</b> bấm link trong <b>Zalo</b> (hoặc Facebook, Messenger) thì app mở trong trình duyệt nằm <b>bên trong</b> Zalo: không nhận được thông báo nhắc lịch, không in phiếu cân, không nối cân Bluetooth, không cài app ra màn hình chính được. Lúc đó app hiện <b>khung nhắc màu vàng</b>: bấm <b>📋 Sao chép link</b> → mở <b>Chrome</b> (Android) hoặc <b>Safari</b> (iPhone) → chạm vào ô địa chỉ trên cùng → <b>Dán</b> → bấm <b>Đi</b>, rồi đăng nhập lại. Máy không tự sao chép được thì <b>chạm giữ vào dòng link</b> trong khung → <b>Sao chép</b>. Đàn gà, phiếu cân lưu riêng trong từng trình duyệt — đàn đã nhập trong Zalo phải nhập lại bên Chrome / Safari. iPhone muốn nhận nhắc lịch: trong Safari bấm <b>Chia sẻ</b> ⬆️ → <b>“Thêm vào MH chính”</b>, rồi mở app từ biểu tượng đó. Bấm <b>✕</b> trên thanh nhắc thì thanh ẩn tới lần mở app sau.</p>"
     + "<p><b>🔑 Mật khẩu:</b> đổi ở nút <b>🔑 Đổi mật khẩu</b> trong thẻ Tài khoản. Quên mật khẩu: ở màn đăng nhập gõ email → bấm <b>Quên mật khẩu</b> → mở thư để đặt lại.</p>"
     + "<p><b>💬 Cần giúp:</b> bấm <b>💬 Nhắn chủ phần mềm</b> (nhắn được cả lúc hết hạn), hoặc gọi <a href=\"tel:" + hotline() + "\">📞 " + hotTxt() + "</a>.</p>"
     + "</div></details>";
@@ -6023,7 +6024,7 @@ setInterval(() => { if(!document.hidden && G.u){ danhGia(); if(Date.now() - (G.l
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "ganoi", APP_VERSION = "2026-11-20-GNP8";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "ganoi", APP_VERSION = "2026-11-26-GNP9";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -6081,6 +6082,162 @@ if (!window.__ERR_LOG__) {
   window.baoLoi = (err, ghiChu) => send("manual", { message: (ghiChu ? ghiChu + ": " : "") + ((err && err.message) || String(err)), stack: err && err.stack });
 }
 </script>
-<!-- ===== HẾT PHẦN TÀI KHOẢN GÀ NÒI QT BẢN BÁN [GNP8] ===== -->
+<!-- ===== HẾT PHẦN TÀI KHOẢN GÀ NÒI QT BẢN BÁN [GNP9] ===== -->
+<!-- ═════ [GNP9-ZL] NHẮC MỞ BẰNG CHROME / SAFARI — khách bấm link trong Zalo (Facebook, Messenger…) thì app mở trong trình duyệt CON của ứng dụng đó:
+     Android không nhận nhắc lịch, không in, không nối cân Bluetooth; iPhone không nhận nhắc lịch, không in, không cài app ⇒ khuyên SAO CHÉP LINK rồi mở bằng Chrome / Safari.
+     Khối thêm riêng (như Cân Gà Pro CGP6): không sửa dòng nào của app, của cổng tài khoản hay của khối nhắc lịch. Mở bằng Chrome, Safari, app đã cài ⇒ khối này không làm gì.
+     Hiện 2 chỗ: khung trên cổng đăng nhập (đủ các bước) + thanh gọn ngay dưới thanh tài khoản đầu app (bấm ✕ ẩn tới lần mở sau). Gỡ ra: xoá từ dòng này tới dòng HẾT bên dưới. ═════ -->
+<style id="gnp-zl-css">
+#gnp-zl-g,#gnp-zl-a{--z-ink:#F2F2F6;--z-mu:#9C9CAD;--z-ac:#FF4500;--z-vg:#FFB347;--z-ok:#22C55E;--z-sf:#13131C}
+.gnp-zl{position:relative;background:rgba(255,179,71,.12);border:1px solid rgba(255,179,71,.55);color:var(--z-ink);border-radius:12px;padding:11px 13px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;text-align:left;letter-spacing:0}
+.gnp-zl b{color:#fff;font-weight:800}
+#gnp-zl-g{margin:8px 0 12px}
+#gnp-zl-a{margin:0 0 12px}
+.gnp-zl-t{font-weight:800;font-size:16px;margin:0 0 5px;color:var(--z-vg)}
+#gnp-zl-a .gnp-zl-t{font-size:15px;margin:0;padding-right:34px}
+.gnp-zl-r{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px}
+.gnp-zl-cp{display:inline-block;border:0;border-radius:12px;padding:11px 16px;margin:9px 0 5px;background:var(--z-ac);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.gnp-zl-r .gnp-zl-cp{margin:0;padding:9px 13px;font-size:15px}
+.gnp-zl-x{position:absolute;top:2px;right:2px;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--z-mu);font:inherit;font-size:19px;line-height:1;cursor:pointer}
+.gnp-zl-ln{font:700 14px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:var(--z-sf);color:var(--z-ink);border:1px dashed rgba(255,179,71,.6);border-radius:8px;padding:7px 9px;margin:6px 0 2px;-webkit-user-select:all;user-select:all;cursor:text}
+.gnp-zl ol{margin:6px 0 4px;padding-left:22px}
+.gnp-zl li{margin:3px 0}
+.gnp-zl-ip{margin:4px 0}
+.gnp-zl-st{margin-top:7px;font-weight:700}
+.gnp-zl-st:empty{display:none}
+.gnp-zl-st.ok{color:var(--z-ok)}
+@media print{#gnp-zl-g,#gnp-zl-a{display:none!important}}
+</style>
+<script>(function(){
+  'use strict';
+  try{
+  
+  var u='';try{u=navigator.userAgent||''}catch(e){}
+  /* Nhận biết y như inApp() của khối Cân Gà: Zalo, Facebook/Messenger, Instagram, TikTok, Line, trình duyệt con Android ("; wv)") */
+  var ten=/Zalo/i.test(u)?'Zalo':/FBAN|FBAV|FB_IAB|FB4A|Messenger/i.test(u)?'Facebook':/Instagram/i.test(u)?'Instagram':
+          /TikTok|musical_ly|Bytedance/i.test(u)?'TikTok':/\bLine\//i.test(u)?'Line':/; wv\)/.test(u)?'một ứng dụng khác':'';
+  if(!ten)return;
+  var AND=/Android/i.test(u),IOS=false;
+  try{IOS=/iP(hone|ad|od)/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}catch(e){}
+  if(AND)IOS=false;
+  var BR=AND?'Chrome':IOS?'Safari':'Chrome hoặc Safari';
+  /* link để chép: bỏ mã theo dõi do Zalo / Facebook… tự gắn (?zarsrc, utm_…, fbclid…) và phần #…; GIỮ tham số của app (vd ?ref= mã giới thiệu) */
+  var link='';
+  try{
+    if(/^https?:$/.test(location.protocol)){
+      var giu=[];
+      String(location.search||'').replace(/^\?/,'').split('&').forEach(function(p){
+        if(!p)return;
+        var k=p.split('=')[0],kk=k;
+        try{kk=decodeURIComponent(k)}catch(e){}
+        if(/^(utm_.*|zarsrc|gidzl|fbclid|gclid|igshid|mibextid|ttclid|msclkid|_t|_r)$/i.test(kk))return;
+        giu.push(p);
+      });
+      link=location.origin+location.pathname+(giu.length?'?'+giu.join('&'):'');
+    }else link=String(location.href).split('#')[0];
+  }catch(e){}
+  var noi=ten==='một ứng dụng khác'?'bên trong một ứng dụng khác':'trong '+ten;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* chỉ nói những gì THẬT SỰ thiếu so với Chrome / Safari */
+  var THIEU=AND?'không nhận thông báo nhắc lịch, không in phiếu cân, không nối cân Bluetooth được':IOS?'không nhận thông báo nhắc lịch, không in phiếu cân, không cài app ra màn hình chính được':'thiếu một số chức năng như thông báo nhắc lịch, in phiếu cân';
+  var THIEU_GON=AND?'không nhận nhắc lịch, không in, không cân Bluetooth được':IOS?'không nhận nhắc lịch, không in, không cài app được':'thiếu nhắc lịch, in phiếu';
+  var KHUYEN=AND?'Hãy sao chép link rồi mở bằng trình duyệt <b>Chrome</b>.':IOS?'Hãy sao chép link rồi mở bằng trình duyệt <b>Safari</b> (hoặc Chrome).':'Hãy sao chép link rồi mở bằng trình duyệt <b>Chrome</b> hoặc <b>Safari</b>.';
+  var B2=AND?'Mở ứng dụng <b>Chrome</b>.':IOS?'Mở ứng dụng <b>Safari</b>.':'Mở <b>Chrome</b> (máy Android) hoặc <b>Safari</b> (iPhone).';
+  var B3='Chạm vào ô địa chỉ trên cùng → <b>Dán</b> → bấm <b>Đi</b>.';
+  var IOS_NOTE='📱 iPhone muốn nhận nhắc lịch: trong Safari bấm nút <b>Chia sẻ</b> ⬆️ → <b>“Thêm vào MH chính”</b>, rồi mở app từ biểu tượng đó (iOS 16.4 trở lên).';
+  var CUOI='Nên đăng nhập và dùng luôn trong <b>'+esc(BR)+'</b>: đàn gà, phiếu cân lưu riêng trong từng trình duyệt.';
+  var XONG='✅ Đã sao chép link. Giờ mở <b>'+esc(BR)+'</b> → chạm vào ô địa chỉ trên cùng → <b>Dán</b> → bấm <b>Đi</b>.';
+  var SAU_APP=' Đàn gà đã nhập ở đây không tự sang '+esc(BR)+' — nhập lại tên đàn, ngày vào chuồng.';
+  var KAN='gnp_zl_an';   /* bấm ✕ ⇒ ẩn thanh nhắc trong app tới lần mở sau (sessionStorage) */
+  function an(){try{return sessionStorage.getItem(KAN)==='1'}catch(e){return false}}
+
+  function hopCong(){
+    var d=document.createElement('div');d.className='gnp-zl';d.id='gnp-zl-g';d.setAttribute('role','note');
+    d.innerHTML='<div class="gnp-zl-t">⚠️ Bạn đang mở app '+esc(noi)+'</div>'+
+      '<div>Ở đây app '+esc(THIEU)+'. '+KHUYEN+'</div>'+
+      '<button type="button" class="gnp-zl-cp">📋 Sao chép link</button>'+
+      '<div class="gnp-zl-ln">'+esc(link)+'</div>'+
+      '<ol><li>Bấm nút <b>Sao chép link</b>.</li><li>'+B2+'</li><li>'+B3+'</li></ol>'+
+      (IOS&&IOS_NOTE?'<div class="gnp-zl-ip">'+IOS_NOTE+'</div>':'')+
+      '<div>'+CUOI+'</div>'+
+      '<div class="gnp-zl-st" role="status" aria-live="polite"></div>';
+    return d;
+  }
+  function hopApp(id){
+    var w=document.createElement('div');w.id=id;w.className='gnp-zl-w';
+    w.innerHTML='<div class="gnp-zl gnp-zl-gon" role="note"><button type="button" class="gnp-zl-x" aria-label="Ẩn nhắc nhở" title="Ẩn">✕</button>'+
+      '<div class="gnp-zl-t">⚠️ Đang mở app '+esc(noi)+': '+esc(THIEU_GON)+'.</div>'+
+      '<div class="gnp-zl-r"><button type="button" class="gnp-zl-cp">📋 Sao chép link</button><span>rồi mở bằng <b>'+esc(BR)+'</b></span></div>'+
+      '<div class="gnp-zl-ln" hidden>'+esc(link)+'</div>'+
+      '<div class="gnp-zl-st" role="status" aria-live="polite"></div></div>';
+    return w;
+  }
+  function chonChu(el){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+  /* cách 1: chọn chữ + lệnh copy — chạy được ở hầu hết trình duyệt con (kể cả nơi không có bộ nhớ tạm kiểu mới) */
+  function chepCu(){
+    var ok=false,ta=null,ae=document.activeElement;
+    try{
+      ta=document.createElement('textarea');ta.value=link;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:-9999px;width:2px;height:2px;opacity:0;border:0;padding:0;margin:0;font-size:16px';
+      document.body.appendChild(ta);ta.select();try{ta.setSelectionRange(0,link.length)}catch(e){}
+      ok=!!document.execCommand('copy');
+    }catch(e){ok=false}
+    try{if(ta&&ta.parentNode)ta.parentNode.removeChild(ta)}catch(e){}
+    try{var s=window.getSelection();if(s)s.removeAllRanges()}catch(e){}
+    try{if(ae&&ae!==document.body&&ae.focus)ae.focus()}catch(e){}
+    return ok;
+  }
+  function bamChep(box,btn){
+    var st=box.querySelector('.gnp-zl-st'),ln=box.querySelector('.gnp-zl-ln'),trongApp=!!box.closest('.gnp-zl-w'),da=false;
+    function bao(ok){
+      if(da)return;da=true;
+      if(ln)ln.hidden=false;
+      if(ok){
+        st.className='gnp-zl-st ok';
+        st.innerHTML=XONG+(trongApp?SAU_APP:'');
+        btn.textContent='✅ Đã sao chép';
+        setTimeout(function(){btn.textContent='📋 Sao chép link'},4000);
+      }else{
+        st.className='gnp-zl-st';
+        if(ln)chonChu(ln);
+        st.innerHTML='Máy không tự sao chép được — <b>chạm giữ vào dòng link</b> ở trên rồi chọn <b>Sao chép</b>.';
+      }
+    }
+    if(!link){bao(false);return}
+    if(chepCu()){bao(true);return}
+    /* cách 2: bộ nhớ tạm kiểu mới */
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        var t=setTimeout(function(){bao(false)},2500);
+        navigator.clipboard.writeText(link).then(function(){clearTimeout(t);bao(true)},function(){clearTimeout(t);bao(false)});
+        return;
+      }
+    }catch(e){}
+    bao(false);
+  }
+  function gan(el){
+    el.addEventListener('click',function(e){
+      var t=e.target,b=t&&t.closest?t.closest('button'):null;
+      if(b&&/\bgnp-zl-cp\b/.test(b.className)){bamChep(b.closest('.gnp-zl'),b);return}
+      if(b&&/\bgnp-zl-x\b/.test(b.className)){
+        try{sessionStorage.setItem(KAN,'1')}catch(x){}
+        try{var ds=document.querySelectorAll('.gnp-zl-w');for(var i=0;i<ds.length;i++)if(ds[i].parentNode)ds[i].parentNode.removeChild(ds[i])}catch(x){}
+        return;
+      }
+      var l=t&&t.closest?t.closest('.gnp-zl-ln'):null;if(l)chonChu(l);
+    });
+    el.addEventListener('keydown',function(e){e.stopPropagation()});   /* Enter / phím số gõ ở khung nhắc không lọt xuống app */
+  }
+  try{
+    var gb=document.querySelector('#gnp-gate .gnp-box'),gbody=document.getElementById('gnp-body');
+    if(gb&&gbody&&!document.getElementById('gnp-zl-g')){var g=hopCong();gb.insertBefore(g,gbody);gan(g)}
+  }catch(e){}
+  try{
+    var sub=document.querySelector('.wrap > .subtitle');
+    if(!an()&&sub&&sub.parentNode&&!document.getElementById('gnp-zl-a')){var a=hopApp('gnp-zl-a');sub.parentNode.insertBefore(a,sub.nextSibling);gan(a)}
+  }catch(e){}
+  }catch(e){}
+})();</script>
+<!-- ===== HẾT KHUNG NHẮC MỞ BẰNG CHROME / SAFARI [GNP9-ZL] ===== -->
 </body>
 </html>
