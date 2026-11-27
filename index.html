@@ -5062,7 +5062,7 @@ if(D.readyState === 'loading') D.addEventListener('DOMContentLoaded', khoiDong);
 <!-- ═════ [GNP11] GÀ NÒI QT BẢN BÁN — tài khoản · dùng thử · gia hạn · tin từ xa · hộp thư hỗ trợ (chỉ thêm, không sửa dòng nào của app) ═════ -->
 <script type="module">
 /* ══════════════════════════════════════════════════════════════════════════════════════════
-   GÀ NÒI QT BẢN BÁN — CỔNG TÀI KHOẢN (bản 2026-11-26-GNP11)
+   GÀ NÒI QT BẢN BÁN — CỔNG TÀI KHOẢN (bản 2026-11-27-GNP12)
    Ghép với app Quản Trị y như Sổ Nợ, Cân Gà Pro — chung Firebase so-no-cc57a:
      • Giấy phép   accounts/{uid}/lic/ganoi        (dùng thử tự mở · Quản Trị gia hạn / khoá / vĩnh viễn)
      • Khoá thử    trialKeys/{hộp thư thật}         (mỗi hộp thư dùng thử 1 lần — Rules VÁ LỖ Z3/Z6/Z7)
@@ -5084,7 +5084,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__gnpChay = true;
-const APP = "ganoi", TEN = "Gà Nòi QT", APP_VER = "2026-11-26-GNP11";
+const APP = "ganoi", TEN = "Gà Nòi QT", APP_VER = "2026-11-27-GNP12";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -5142,6 +5142,27 @@ function ghiMay(uid){
        const i = ds.indexOf(uid); if(i >= 0) ds.splice(i, 1); ds.push(uid); if(ds.length > 12) ds = ds.slice(ds.length - 12);
        o.uids = ds; localStorage.setItem(K.dev, JSON.stringify(o)); }catch(e){}
 }
+/* [GNP12] MÁY KHÁCH BÁO VỀ (Rules Z12 · may_app/{uid}__ganoi) — y như Sổ Nợ báo users/{uid}/meta/app: app Quản trị biết khách
+   chạy bản nào, mở app lần cuối lúc nào, máy gì, đã cài ra màn hình chưa, máy đó còn đăng nhập tài khoản nào khác.
+   6 giờ / lần mỗi máy (đổi bản / đổi tài khoản thì báo ngay) · chỉ tài khoản KHÁCH đã được máy chủ xác nhận (G.ad === false) mới báo ·
+   chưa Publish Z12 / chủ tắt nhận báo (billing/config.choBaoMay:false) / mất mạng ⇒ thôi, không làm phiền khách, app vẫn chạy y như cũ. */
+let _baoDang = false;
+function baoMay(uid){
+  try{
+    if(!uid || !G.u || G.u.uid !== uid || G.ad !== false || _baoDang) return;
+    const k = "gnp_bao_v1", cu = LS(k, {}) || {}, dev = maMay(), b = String(APP_VER).slice(0, 60);
+    if(cu.u === uid && cu.b === b && cu.d === dev && (Date.now() - Number(cu.t || 0)) < 6 * 3600000) return;
+    let khac = [];
+    try{ const o = JSON.parse(localStorage.getItem(K.dev) || "{}") || {};
+         khac = (Array.isArray(o.uids) ? o.uids : []).filter(x => typeof x === "string" && x && x !== uid && x.length <= 128).slice(-11); }catch(e){}
+    _baoDang = true;
+    setDoc(doc(db, "may_app", uid + "__" + APP), { uid, app:APP, build:b, at:serverTimestamp(), atMs:Date.now(),
+      ua:String(navigator.userAgent || "").slice(0, 180), pwa:!!daCai(), dev:String(dev || "").slice(0, 40), devUids:khac })
+      .then(() => { _baoDang = false; if(G.u && G.u.uid === uid) LSet(k, { u:uid, b, d:dev, t:Date.now() }); }, () => { _baoDang = false; });
+  }catch(e){ _baoDang = false; }
+}
+/* app cài ra màn hình hay mở sẵn nhiều ngày — mỗi lần khách quay lại app thì báo (vẫn 6 giờ / lần) ⇒ "mở lần cuối" luôn đúng */
+document.addEventListener("visibilitychange", () => { try{ if(!document.hidden && G.u && G.ad === false) baoMay(G.u.uid); }catch(e){} });
 /* Hộp thư thật — y hopThuThat() của Rules và snHopThuThat() của Sổ Nợ */
 function hopThuThat(e){
   e = String(e || "").toLowerCase(); const p = e.split("@"); if(p.length !== 2) return "";
@@ -6006,7 +6027,7 @@ onAuthStateChanged(auth, u => {
   G.adP = kiemChu(u).then(v => {
     if(G.u !== u) return v;
     if(G.ad === true){ dungNghe(); G.ln = undefined; luuGP(); moApp({ ma:"admin" }, true); return v; }
-    if(G.ad === false){ ghiMay(u.uid); if(chuCu) xoaGP(); }   /* chỉ ghi máy cho tài khoản KHÁCH (chủ phần mềm mở máy khách để hỗ trợ không làm khách mất dùng thử) */
+    if(G.ad === false){ ghiMay(u.uid); baoMay(u.uid); if(chuCu) xoaGP(); }   /* chỉ ghi máy cho tài khoản KHÁCH (chủ phần mềm mở máy khách để hỗ trợ không làm khách mất dùng thử) */
     batDau(u);
     danhGia();
     return v;
@@ -6025,7 +6046,7 @@ setInterval(() => { if(!document.hidden && G.u){ danhGia(); if(Date.now() - (G.l
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "ganoi", APP_VERSION = "2026-11-26-GNP11";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "ganoi", APP_VERSION = "2026-11-27-GNP12";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
