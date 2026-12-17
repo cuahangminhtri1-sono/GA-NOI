@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1E5E2A">
+<meta name="theme-color" content="#1E5B43">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trại Gà Pro">
@@ -24,7 +24,7 @@
     var m={name:'Trại Gà Pro — quản lý trang trại gà',short_name:'Trại Gà Pro',
       description:'Quản lý trại gà: việc hôm nay, lịch thuốc vaccine, cám, kho, số con, cân mẫu, lời lỗ — nối liền Cân Gà Pro và Gà Nòi.',
       id:start,start_url:start,scope:location.origin+dir,display:'standalone',
-      background_color:'#1E5E2A',theme_color:'#1E5E2A',lang:'vi',
+      background_color:'#1E5B43',theme_color:'#1E5B43',lang:'vi',
       icons:[{src:I192,sizes:'192x192',type:'image/png',purpose:'any'},
              {src:I512,sizes:'512x512',type:'image/png',purpose:'any'},
              {src:IMSK,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
@@ -112,34 +112,37 @@
 <style id="tg-css">
 /* ═════ TRẠI GÀ PRO — giao diện ═════ */
 :root{
-  --bg:#EEF2EA; --surface:#FFFFFF; --ink:#17231A; --muted:#5D6B60; --line:#D5DDD2;
-  --accent:#2E7D32; --accent-ink:#FFFFFF; --corn:#B97F00; --ok:#1E7B4A; --warn:#B45F06; --bad:#C62828;
-  --chip:#E4EBE1; --soft:#F5F8F3;
+  --bg:#F5F3EC; --surface:#FFFFFF; --ink:#1B2620; --muted:#5B6660; --line:#E6E1D3;
+  --accent:#1E5B43; --accent-ink:#FFFFFF; --deep:#153F30; --corn:#A87C00; --ok:#1E7B4A; --warn:#A85A06; --bad:#B3261E;
+  --chip:#E8E4D8; --soft:#FAF8F2; --xanh-nhat:#E3F0E8; --rom:#F5D46A; --rom-chu:#2A2205; --rom-nhat:#FBEFC9;
+  --bong:0 1px 2px rgba(27,38,32,.05),0 6px 18px rgba(27,38,32,.06);
   --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --f-num:"Chakra Petch","Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-num:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0E1510; --surface:#172119; --ink:#E7EEE7; --muted:#97A699; --line:#2A392D;
-  --accent:#4CAF50; --accent-ink:#0B130C; --corn:#F2B632; --ok:#4CC38A; --warn:#F0A04B; --bad:#EF5350;
-  --chip:#223026; --soft:#131C15; color-scheme:dark } }
+--bg:#0F1613; --surface:#18221D; --ink:#E9EFEA; --muted:#9AA79F; --line:#2A3830;
+  --accent:#5FB98A; --accent-ink:#0B1410; --deep:#0B2219; --corn:#F2C14A; --ok:#4CC38A; --warn:#F0A04B; --bad:#EF6B5F;
+  --chip:#24312A; --soft:#141D18; --xanh-nhat:#1C3328; --rom:#F5D46A; --rom-chu:#2A2205; --rom-nhat:#3A321A; --bong:0 1px 2px rgba(0,0,0,.3); color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#0E1510; --surface:#172119; --ink:#E7EEE7; --muted:#97A699; --line:#2A392D;
-  --accent:#4CAF50; --accent-ink:#0B130C; --corn:#F2B632; --ok:#4CC38A; --warn:#F0A04B; --bad:#EF5350;
-  --chip:#223026; --soft:#131C15; color-scheme:dark }
+--bg:#0F1613; --surface:#18221D; --ink:#E9EFEA; --muted:#9AA79F; --line:#2A3830;
+  --accent:#5FB98A; --accent-ink:#0B1410; --deep:#0B2219; --corn:#F2C14A; --ok:#4CC38A; --warn:#F0A04B; --bad:#EF6B5F;
+  --chip:#24312A; --soft:#141D18; --xanh-nhat:#1C3328; --rom:#F5D46A; --rom-chu:#2A2205; --rom-nhat:#3A321A; --bong:0 1px 2px rgba(0,0,0,.3); color-scheme:dark }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--accent)}
 #tg-app{max-width:640px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 12px calc(86px + env(safe-area-inset-bottom,0px))}
 .tg-top{display:flex;align-items:center;gap:8px;padding:6px 2px 10px}
-.tg-logo{font:700 20px var(--f-num);letter-spacing:.02em}
+.tg-logo{font:800 19px var(--f-body);letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.tg-logo .mk{width:30px;height:30px;border-radius:10px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tg-logo .mk svg{width:18px;height:18px}
 .tg-logo i{font-style:normal;color:var(--accent)}
 .tg-ngay{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right;line-height:1.25}
 .tg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:4px;vertical-align:middle}
 .tg-dot.ok{background:var(--ok)}.tg-dot.dang{background:var(--corn)}.tg-dot.loi{background:var(--bad)}
 .tg-tho{background:var(--corn);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}
-.card h2{font-size:16px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:0 0 12px;box-shadow:var(--bong)}
+.card h2{font-size:16px;font-weight:800;letter-spacing:-.01em;margin:0 0 8px;display:flex;align-items:center;gap:6px}
 .card h3{font-size:14.5px;margin:12px 0 6px}
 .muted{color:var(--muted)}.nho{font-size:12.5px}.dam{font-weight:700}
 .so{font-family:var(--f-num);font-variant-numeric:tabular-nums}
@@ -147,11 +150,11 @@ a{color:var(--accent)}
 .sp{flex:1}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.o{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
-.o b{display:block;font:700 18px var(--f-num);line-height:1.2;word-break:break-word}
+.o{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:9px 10px;min-width:0}
+.o b{display:block;font:800 18px var(--f-num);font-variant-numeric:tabular-nums;line-height:1.2;word-break:break-word}
 .o span{font-size:12px;color:var(--muted)}
 .o.xanh b{color:var(--ok)}.o.do b{color:var(--bad)}.o.vang b{color:var(--warn)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none;color:var(--ink)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.do{background:var(--bad);border-color:var(--bad);color:#fff}
 .btn.nhe{background:transparent;border-color:transparent;color:var(--muted);font-weight:600}
@@ -167,7 +170,7 @@ a{color:var(--accent)}
 .dan{border-left:5px solid var(--accent)}
 .dan-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .dan-ten{font-size:17px;font-weight:800}
-.tagN{font:700 13px var(--f-num);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 9px}
+.tagN{font:800 12.5px var(--f-num);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 9px}
 .tagN.xam{background:var(--chip);color:var(--muted)}
 .mt{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
 .mt .l{margin:2px 0;font-size:14.5px}.mt .l.nho{font-size:12.5px;color:var(--muted)}
@@ -191,11 +194,17 @@ a{color:var(--accent)}
 .bang th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}
 .bang tr.bam{cursor:pointer}
 .cuon{overflow-x:auto;-webkit-overflow-scrolling:touch}
-#tg-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
-#tg-nav .in{display:flex;width:100%;max-width:640px}
-#tg-nav button{flex:1;border:0;background:transparent;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;min-height:52px;position:relative}
-#tg-nav button .i{font-size:21px;line-height:1.1}
+#tg-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(27,38,32,.06)}
+#tg-nav .in{display:flex;width:100%;max-width:640px;align-items:flex-end}
+#tg-nav button{flex:1;border:0;background:transparent;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;min-height:54px;position:relative}
+#tg-nav button .i{font-size:21px;line-height:1.1;display:flex;align-items:center;justify-content:center;width:44px;height:28px;border-radius:14px}
+#tg-nav button .i svg{width:22px;height:22px;display:block}
 #tg-nav button.chon{color:var(--accent)}
+#tg-nav button.chon .i{background:var(--xanh-nhat)}
+#tg-nav button.giua .i{width:58px;height:58px;border-radius:50%;background:var(--rom);color:var(--rom-chu);margin-top:-26px;box-shadow:0 6px 16px rgba(168,124,0,.35),0 0 0 5px var(--surface)}
+#tg-nav button.giua .i svg{width:28px;height:28px}
+#tg-nav button.giua.chon{color:var(--accent)}
+#tg-nav button.giua.chon .i{background:var(--rom)}
 #tg-nav button .cham{position:absolute;top:4px;right:calc(50% - 18px);min-width:16px;height:16px;border-radius:8px;background:var(--bad);color:#fff;font-size:10.5px;line-height:16px;padding:0 4px}
 .f{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;min-width:0}
 .f label{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -213,7 +222,7 @@ a{color:var(--accent)}
 #tg-toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;max-width:92%;text-align:center;pointer-events:none;box-shadow:0 6px 22px rgba(0,0,0,.3)}
 .tabs2{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
 .tabs2 button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted)}
-.tabs2 button.chon{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tabs2 button.chon{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 2px 8px rgba(30,91,67,.25)}
 .chat{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
 .msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .msg.toi{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}
@@ -249,6 +258,38 @@ a{color:var(--accent)}
 .pin input{width:150px;text-align:center;font:700 24px var(--f-num);letter-spacing:.3em;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px}
 @media (max-width:360px){.grid3{grid-template-columns:1fr 1fr}.o b{font-size:16px}}
 @media print{#tg-nav,.bar,.btn{display:none!important}}
+/* ═════ [APPCHINH] Trại Gà Pro là app chính: thẻ tiền đầu trang, mục Thêm, khung Cân Gà Pro / Gà Nòi ═════ */
+.tg-hero{background:linear-gradient(150deg,var(--accent) 0%,var(--deep) 100%);color:#fff;border-radius:22px;padding:16px 16px 14px;margin:0 0 12px;box-shadow:0 10px 26px rgba(21,63,48,.28)}
+.tg-hero .nhan{font-size:12.5px;font-weight:600;opacity:.82}
+.tg-hero .lon{font:800 30px var(--f-num);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15;margin:2px 0 2px}
+.tg-hero .lon.am{color:#FFC9C2}
+.tg-hero .phu{font-size:12px;opacity:.78}
+.tg-hero .o2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tg-hero .o2 div{background:rgba(255,255,255,.12);border-radius:14px;padding:9px 10px;min-width:0}
+.tg-hero .o2 div.vang{background:var(--rom);color:var(--rom-chu)}
+.tg-hero .o2 b{display:block;font:800 16.5px var(--f-num);font-variant-numeric:tabular-nums;line-height:1.2;word-break:break-word}
+.tg-hero .o2 span{font-size:11.5px;opacity:.85}
+.tg-hero .xem{display:inline-block;margin-top:10px;color:#fff;font-size:12.5px;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tg-luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tg-luoi button{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:13px 6px 11px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--ink);font-weight:700;font-size:13px;line-height:1.25;text-align:center;box-shadow:var(--bong);min-width:0}
+.tg-luoi button .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--xanh-nhat);color:var(--accent)}
+.tg-luoi button .ic svg{width:24px;height:24px}
+.tg-luoi button.vang .ic{background:var(--rom-nhat);color:var(--corn)}
+.tg-luoi button small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.tg-tk{background:var(--xanh-nhat);border:0}
+.tg-tk .nguon{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+#tg-khung{position:fixed;left:0;right:0;top:0;bottom:calc(63px + env(safe-area-inset-bottom,0px));z-index:45;background:var(--bg);display:flex;flex-direction:column}
+#tg-khung[hidden]{display:none!important}
+#tg-khung .kh-hd{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;background:var(--surface);border-bottom:1px solid var(--line);flex:none}
+#tg-khung .kh-hd b{font-size:15px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tg-khung .kh-hd .btn{min-height:34px;padding:5px 10px;font-size:12.5px;border-radius:10px}
+#tg-khung .kh-than{flex:1;position:relative;min-height:0}
+#tg-khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+#tg-khung iframe[hidden]{display:none}
+#tg-khung .kh-cho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted);font-weight:600}
+#tg-khung .kh-cho i{width:34px;height:34px;border-radius:50%;border:3px solid var(--chip);border-top-color:var(--accent);animation:tgxoay 1s linear infinite}
+@keyframes tgxoay{to{transform:rotate(360deg)}}
+html.tg-khoa,html.tg-khoa body{overflow:hidden}
 </style>
 <style id="tg-them">
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.btns .btn{flex:1 1 140px}
@@ -1403,7 +1444,7 @@ return { gopDS:gopDS, giong:giong };
 if(typeof module !== 'undefined' && module.exports) module.exports = GN_GOP;
 </script>
 <script id="tg-app-js">
-window.TGP_VER = '2026-12-17-TGP1';
+window.TGP_VER = '2026-12-17-TGP2';
 /* ═══════════════════════════════════════════════════════════════════════════════════════════
    TRẠI GÀ PRO — PHẦN APP (giao diện + dữ liệu trên máy). Chạy được không cần mạng.
    Nối liền:
@@ -1416,7 +1457,7 @@ window.TGP_VER = '2026-12-17-TGP1';
 (function(){
 'use strict';
 var Wn = window, D = document;
-var APP_BAN = 'TGP1';
+var APP_BAN = 'TGP2';
 var K = { dan:'MT_FLOCKS_V1', lua:'tgp_lua_v1', kho:'tgp_kho_v1', cai:'tgp_cai_v1', ve:'tgp_ve_v1', tho:'tgp_tho_v1', ui:'tgp_ui_v1',
           hist:'canga_v1_hist', mt:'tgp_mt_v1' };
 var GN = Wn.GN, IT = [];
@@ -1654,19 +1695,38 @@ function canhBaoKho(ngay){
 /* ─────────── KHUNG CHUNG ─────────── */
 function laTho(){ return !!(A.tho && A.tho.on); }
 function tenNguoi(){ return laTho() ? (A.tho.ten || 'Thợ') : 'Chủ'; }
-var TABS = [['nay', '🏠', 'Hôm nay'], ['dan', '🐔', 'Đàn'], ['kho', '📦', 'Kho'], ['ai', '🤖', 'Trợ lý'], ['cai', '⚙️', 'Cài đặt']];
+/* [APPCHINH] Trại Gà Pro là app chính: 5 mục dưới, Cân ở giữa. Trợ lý, Cài đặt, Gà Nòi nằm trong mục Thêm. */
+function svg(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+var IC = {
+  nay:svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>'),
+  dan:svg('<path d="M7 18c-2-1-3-3-3-6a6 6 0 0 1 9-5l2-3 1 3 3 1-2 2c1 4-1 8-5 8H7z"/><circle cx="13.5" cy="9" r=".6" fill="currentColor"/><path d="M9 21h6"/>'),
+  can:svg('<path d="M12 3v3"/><rect x="4" y="6" width="16" height="15" rx="4"/><path d="M8 14a4 4 0 0 1 8 0"/><path d="M12 14l2.2-2.2"/>'),
+  kho:svg('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/>'),
+  them:svg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
+  gn:svg('<path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9 8 20H4v-4L15 5z"/><path d="M11 9l4 4"/>'),
+  ai:svg('<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h6"/>'),
+  cai:svg('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
+  tien:svg('<path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/>'),
+  chung:svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M12 11v6M10 13h3a1.5 1.5 0 0 1 0 3h-3"/>'),
+  bao:svg('<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>'),
+  lich:svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  tho:svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>')
+};
+var TABS = [['nay', 'Hôm nay'], ['dan', 'Đàn'], ['can', 'Cân'], ['kho', 'Kho'], ['them', 'Thêm']];
+var TAB_THEM = { ai:1, cai:1, gn:1, them:1 };      /* các màn nằm trong mục Thêm: nút Thêm sáng lên */
 function veNav(){
   var n = $('#tg-nav .in'); if(!n) return;
   var dem = 0; try{ danDangNuoi().forEach(function(f){ var L = A.lua[f.id]; if(L) canhBaoDan(f, L, homNay()).forEach(function(c){ if(c.muc === 'do') dem++; }); }); }catch(e){}
-  n.innerHTML = TABS.map(function(t){
-    return '<button type="button" data-tab="' + t[0] + '" class="' + (A.tab === t[0] ? 'chon' : '') + '" aria-label="' + t[2] + '"><span class="i">' + t[1] + '</span>' + t[2]
+  n.innerHTML = TABS.filter(function(t){ return !(t[0] === 'can' && laTho()); }).map(function(t){
+    var chon = A.tab === t[0] || (t[0] === 'them' && TAB_THEM[A.tab]);
+    return '<button type="button" data-tab="' + t[0] + '" class="' + (chon ? 'chon' : '') + (t[0] === 'can' ? ' giua' : '') + '" aria-label="' + t[1] + '"><span class="i">' + IC[t[0]] + '</span>' + t[1]
       + (t[0] === 'nay' && dem ? '<span class="cham">' + dem + '</span>' : '') + '</button>';
   }).join('');
 }
 function veTop(){
   var d = new Date(), thu = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'][d.getDay()];
   var dot = { ok:'ok', dang:'dang', loi:'loi' }[A.dongBo] || '';
-  $('#tg-top').innerHTML = '<div class="tg-logo">TRẠI GÀ <i>PRO</i></div>'
+  $('#tg-top').innerHTML = '<div class="tg-logo"><span class="mk" style="color:#fff">' + IC.dan + '</span><span>Trại Gà <i>Pro</i></span></div>'
     + (laTho() ? '<span class="tg-tho">👷 ' + esc(tenNguoi()) + '</span>' : '')
     + '<div class="tg-ngay">' + thu + ', ' + TG.dmy(homNay()) + '<br><span class="tg-dot ' + dot + '"></span>' + esc(A.dongBoChu || (A.uid ? 'Đang nối…' : 'Chỉ trên máy này')) + '</div>';
 }
@@ -1681,18 +1741,35 @@ function ve(){
     else if(A.tab === 'kho') h = veKho();
     else if(A.tab === 'ai') h = (Wn.TGP_AI && Wn.TGP_AI.ve) ? Wn.TGP_AI.ve() : '<div class="card">Trợ lý đang nạp…</div>';
     else if(A.tab === 'cai') h = veCai();
+    else if(A.tab === 'them') h = veThem();
     m.innerHTML = h;
+    khungHien();
     if(A.tab === 'ai' && Wn.TGP_AI && Wn.TGP_AI.sauVe) Wn.TGP_AI.sauVe();
     if(A.tab === 'cai') gắnThe();
   }catch(e){ baoLoi(e, 've ' + A.tab); var m2 = $('#tg-main'); if(m2) m2.innerHTML = '<div class="card">⚠ Có lỗi khi vẽ màn hình. Bấm thẻ khác rồi quay lại.<br><span class="nho muted">' + esc(e && e.message) + '</span></div>'; }
   _bo = null;
 }
-function chuyenTab(t, giu){ A.tab = t; if(!giu){ A.xem = ''; A.xemPhan = 'tq'; } ve(); try{ Wn.scrollTo(0, 0); }catch(e){} }
+function chuyenTab(t, giu){
+  if((t === 'can' || t === 'gn') && laTho()) t = 'them';      /* máy thợ không mở app có tiền */
+  if(t !== 'can' && t !== 'gn') A.tabTruoc = t;
+  A.tab = t; if(!giu){ A.xem = ''; A.xemPhan = 'tq'; } ve(); try{ Wn.scrollTo(0, 0); }catch(e){}
+}
 Wn.TGP.chuyenTab = chuyenTab;
 
 /* ─────────── THẺ HÔM NAY ─────────── */
+/* [APPCHINH] thẻ tiền đầu trang: CÙNG hàm tinhTienTrai với mục 💰 Lời lỗ cả trại ở Đàn ⇒ không thể lệch nhau */
+function veHero(ngay){
+  if(laTho()) return '';
+  var t = tinhTienTrai(ngay); if(!t.co) return '';
+  return '<div class="tg-hero"><div class="nhan">Cả trại tới hôm nay · tiền đã thu − tiền đã chi</div>'
+    + '<div class="lon so' + (t.that < 0 ? ' am' : '') + '">' + tien(t.that) + '</div>'
+    + (t.canSua ? '<div class="phu">⚠ ' + t.canSua + ' lứa còn thiếu khoản chi: lời đang hiện cao hơn thật</div>' : '')
+    + '<div class="o2"><div><b class="so">' + (t.banHet == null ? '—' : tien(t.banHet)) + '</b><span>' + (t.banHet == null ? 'nếu bán hết: thiếu giá bán dự kiến' : 'nếu bán hết đàn đang nuôi') + '</span></div>'
+    + '<div class="vang"><b class="so">' + soVN(t.nuoi.song, 0) + ' con</b><span>đang nuôi · ' + t.nuoi.n + ' lứa</span></div></div>'
+    + '<button type="button" class="xem" data-a="xemTien">Xem lời lỗ từng lứa ›</button></div><!--/hero-->';
+}
 function veNay(){
-  var ngay = homNay(), ds = danDangNuoi(), h = '', cb = [];
+  var ngay = homNay(), ds = danDangNuoi(), h = veHero(ngay), cb = [];
   ds.forEach(function(f){ var L = A.lua[f.id]; if(!L) return; canhBaoDan(f, L, ngay).forEach(function(c){ c.dan = f; cb.push(c); }); });
   if(!laTho()) cb = cb.concat(canhBaoKho(ngay));
   else cb = cb.concat(canhBaoKho(ngay).filter(function(c){ return /Cám/.test(c.chu); }));
@@ -2017,17 +2094,22 @@ function veDsDan(){
   return h;
 }
 /* LỜI LỖ CẢ TRẠI — cộng mọi lứa, trừ phần chi chung rơi vào ngày trại trống */
-function veTienTrai(ngay){
-  var xong = { n:0, loi:0 }, nuoi = { n:0, chi:0, thu:0, loi:0, thieuGia:0 }, canSua = 0, co = false;
+function tinhTienTrai(ngay){
+  var xong = { n:0, loi:0 }, nuoi = { n:0, chi:0, thu:0, loi:0, thieuGia:0, song:0 }, canSua = 0, co = false;
   for(var id in A.lua) if(TG.own(A.lua, id)){
     var L = A.lua[id]; if(!L || L.xoa) continue;
     var f = fCua(L), d = L.ketThuc && L.ketThuc < ngay ? L.ketThuc : ngay, sl = soLieu(f, L, d); co = true;
     if(L.ketThuc){ xong.n++; xong.loi += sl.loiChac; }
-    else{ nuoi.n++; nuoi.chi += sl.tongChi; nuoi.thu += sl.doanhThu; nuoi.loi += sl.loi; if(sl.song > 0 && !sl.giaTriCon) nuoi.thieuGia++; }
+    else{ nuoi.n++; nuoi.chi += sl.tongChi; nuoi.thu += sl.doanhThu; nuoi.loi += sl.loi; nuoi.song += sl.song > 0 ? sl.song : 0; if(sl.song > 0 && !sl.giaTriCon) nuoi.thieuGia++; }
     var kq = TG.kiemLoiLo(f, L, sl, A.kho, d, { coChung:coChiChung() }); if(kq.ds.some(function(x){ return x.m === 'do'; })) canSua++;
   }
-  if(!co) return '';
-  var chua = coChiChung() ? chungTrai().chuaChia : 0, that = xong.loi + nuoi.thu - nuoi.chi - chua;
+  var chua = co && coChiChung() ? chungTrai().chuaChia : 0;
+  return { co:co, xong:xong, nuoi:nuoi, canSua:canSua, chua:chua, that:xong.loi + nuoi.thu - nuoi.chi - chua,
+    banHet:nuoi.thieuGia ? null : xong.loi + nuoi.loi - chua };      /* banHet: nếu bán hết đàn đang nuôi hôm nay = lời chắc lứa xong + ước lứa đang nuôi − chi chung chưa chia */
+}
+function veTienTrai(ngay){
+  var t = tinhTienTrai(ngay); if(!t.co) return '';
+  var xong = t.xong, nuoi = t.nuoi, canSua = t.canSua, chua = t.chua, that = t.that;
   var h = '<div class="card"><h2>💰 Lời lỗ cả trại</h2><ul class="ds">';
   if(xong.n) h += '<li><div class="c1"><b>' + xong.n + ' lứa đã xong</b><div class="nho muted">số thật: đã bán − đã chi</div></div><div class="c2"><b class="so" style="color:' + (xong.loi >= 0 ? 'var(--ok)' : 'var(--bad)') + '">' + tien(xong.loi) + '</b></div></li>';
   if(nuoi.n) h += '<li><div class="c1"><b>' + nuoi.n + ' lứa đang nuôi</b><div class="nho muted">đã chi ' + tien(nuoi.chi) + ' · đã thu ' + tien(nuoi.thu) + '</div></div><div class="c2"><b class="so">' + (nuoi.thieuGia ? '—' : tien(nuoi.loi)) + '</b><div class="nho muted">' + (nuoi.thieuGia ? 'thiếu giá bán dự kiến' : 'ước nếu bán hết') + '</div></div></li>';
@@ -2303,6 +2385,88 @@ function moNhapXuat(id, dau){
   });
 }
 
+/* ─────────── [APPCHINH] MỤC THÊM ─────────── */
+function kem(){ var k = Wn.TGP_KEM; if(!k || typeof k !== 'object') k = LS('tgp_kem_v1', null); return k && typeof k === 'object' ? k : {}; }
+function veThem(){
+  var tho = laTho(), k = kem(), o = [];
+  if(!tho) o.push(['can', 'tab', 'Cân gà', 'Cân Gà Pro', 'vang'], ['gn', 'tab', 'Thuốc, tính liều', 'Gà Nòi', '']);
+  o.push(['ai', 'tab', 'Trợ lý', 'hỏi, làm giúp', '']);
+  if(!tho) o.push(['tien', 'xemTien', 'Lời lỗ cả trại', 'mọi lứa', ''], ['chung', 'chiChung', 'Chi chung trại', 'điện, công', ''], ['lich', 'lichRieng', 'Lịch riêng', 'thuốc, vaccine', ''],
+    ['bao', 'baoCao', 'Gửi báo cáo', 'cả trại', ''], ['tho', 'tab:cai', 'Người làm', 'chế độ thợ', '']);
+  o.push(['cai', 'tab', 'Cài đặt', tho ? 'chế độ thợ' : 'giá, giao diện', '']);
+  var h = '<div class="card" style="background:transparent;border:0;box-shadow:none;padding:2px 0"><h2>Mọi công cụ</h2><div class="tg-luoi">'
+    + o.map(function(x){
+      var at = x[1] === 'tab' ? 'data-tab="' + x[0] + '"' : x[1].indexOf('tab:') === 0 ? 'data-tab="' + x[1].slice(4) + '"' : 'data-a="' + x[1] + '"';
+      return '<button type="button" ' + at + (x[4] ? ' class="' + x[4] + '"' : '') + '><span class="ic">' + (IC[x[0]] || IC.them) + '</span>' + x[2] + '<small>' + x[3] + '</small></button>';
+    }).join('') + '</div></div>';
+  var tu = { ganoi:'Gà Nòi', qtc:'Gà Nòi', canga:'Cân Gà Pro' }[k.tu] || '';
+  h += '<div class="card tg-tk"><h2>🔗 Một tài khoản, đủ 3 app</h2><p class="nho" style="margin:0 0 8px">Trại Gà Pro · Gà Nòi · Cân Gà Pro dùng chung 1 tài khoản. '
+    + 'Cân gà và Gà Nòi chạy <b>ngay trong app này</b>: vẫn đúng app đó, đúng dữ liệu đó, không đổi một con số.</p>'
+    + (tu ? '<span class="nguon">Đang mở theo hạn ' + tu + '</span>' : '')
+    + '<div class="bar"><a class="btn nho" href="' + URL_APP[gnNguon()] + '" target="_top">🐓 Mở riêng Gà Nòi</a><a class="btn nho" href="' + URL_APP.cgp + '" target="_top">⚖️ Mở riêng Cân Gà Pro</a></div></div>';
+  return h;
+}
+/* khung app: 'cgp' = Cân Gà Pro bán riêng · 'gn' = Gà Nòi (QT hoặc QTC theo tài khoản; cân nằm sẵn trong Gà Nòi) */
+var URL_APP = { cgp:'../../can-ga-pro/', ganoi:'../', qtc:'../../MINH-TRI/' };
+var KH = { el:null, fr:{}, quan:null };
+function gnNguon(){ var k = kem(); return (k.tu === 'qtc' || (!k.ganoi && k.qtc)) ? 'qtc' : 'ganoi'; }
+function coGn(){ var k = kem(); return !!(k.ganoi || k.qtc); }
+/* Cân mở app nào: tài khoản có Cân Gà Pro (hoặc chưa có app gà nào) ⇒ Cân Gà Pro; chỉ có Gà Nòi ⇒ cân trong Gà Nòi.
+   Có cả hai ⇒ chọn được, nhớ theo máy. Mỗi app vẫn ghi sổ của CHÍNH nó như trước giờ. */
+function canNguon(){
+  var k = kem(), chon = ''; try{ chon = localStorage.getItem('tgp_can_nguon') || ''; }catch(e){}
+  if(chon === 'cgp' && (k.canga || !coGn())) return 'cgp';
+  if(chon === 'gn' && coGn()) return 'gn';
+  return (k.canga || !coGn()) ? 'cgp' : 'gn';
+}
+function khungKey(){ return A.tab === 'can' ? canNguon() : 'gn'; }
+function khungUrl(key){ return key === 'cgp' ? URL_APP.cgp : URL_APP[gnNguon()]; }
+function gnWin(){ var f = KH.fr.gn; try{ return f && f.contentWindow; }catch(e){ return null; } }
+function gnCan(mo){      /* mở / đóng khung cân có sẵn của Gà Nòi — dùng đúng hàm của Gà Nòi */
+  var w = gnWin(); if(!w) return;
+  try{ if(mo){ if(typeof w.openCanGa === 'function') w.openCanGa(); } else if(typeof w.closeCanGa === 'function') w.closeCanGa(); }catch(e){}
+}
+function gnTheoDoi(){      /* bấm ✕ trong cân của Gà Nòi (hoặc nút quay lại) ⇒ Trại về màn trước */
+  try{
+    var w = gnWin(), m = w && w.document.getElementById('canGaMask'); if(!m || !w.MutationObserver) return;
+    if(KH.quan) KH.quan.disconnect();
+    KH.quan = new w.MutationObserver(function(){ if(A.tab === 'can' && canNguon() === 'gn' && !/(^|\s)on(\s|$)/.test(m.className || '')) chuyenTab(A.tabTruoc || 'nay'); });
+    KH.quan.observe(m, { attributes:true, attributeFilter:['class'] });
+  }catch(e){}
+}
+function khungLay(key){
+  var url = khungUrl(key), f = KH.fr[key];
+  if(f && f.getAttribute('data-url') !== url){ try{ f.parentNode.removeChild(f); }catch(e){} f = null; KH.fr[key] = null; }
+  if(f) return f;
+  f = D.createElement('iframe'); f.id = 'tg-fr-' + key; f.title = key === 'cgp' ? 'Cân Gà Pro' : 'Gà Nòi';
+  f.setAttribute('data-url', url); f.setAttribute('allow', 'bluetooth; serial; screen-wake-lock; clipboard-write; web-share; microphone; camera');
+  f.addEventListener('load', function(){
+    f.setAttribute('data-nap', '1'); var c = $('#tg-khung .kh-cho'); if(c && khungKey() === key) c.hidden = true;
+    if(key === 'gn'){ gnTheoDoi(); if(A.tab === 'can' && canNguon() === 'gn') gnCan(true); }
+  });
+  f.src = url; KH.fr[key] = f; $('#tg-khung .kh-than').appendChild(f);
+  return f;
+}
+function khungHien(){
+  var mo = A.tab === 'can' || A.tab === 'gn';
+  if(!mo){ if(KH.el) KH.el.hidden = true; D.documentElement.classList.remove('tg-khoa'); return; }
+  if(!KH.el){
+    KH.el = D.createElement('div'); KH.el.id = 'tg-khung';
+    KH.el.innerHTML = '<div class="kh-hd"></div><div class="kh-than"><div class="kh-cho"><i></i>Đang mở…</div></div>';
+    D.body.appendChild(KH.el);
+  }
+  var key = khungKey(), ten = A.tab === 'gn' ? 'Gà Nòi' : key === 'cgp' ? 'Cân Gà Pro' : 'Cân gà · trong Gà Nòi', k = kem();
+  var hai = A.tab === 'can' && coGn() && k.canga;
+  KH.el.querySelector('.kh-hd').innerHTML = '<b>' + (A.tab === 'gn' ? '🐓 ' : '⚖️ ') + ten + '</b>'
+    + (hai ? '<div class="tabs2" style="margin:0"><button type="button" data-a="canNguon" data-c="cgp" class="' + (key === 'cgp' ? 'chon' : '') + '">Cân Gà Pro</button><button type="button" data-a="canNguon" data-c="gn" class="' + (key === 'gn' ? 'chon' : '') + '">Trong Gà Nòi</button></div>' : '')
+    + '<button type="button" class="btn" data-a="khungLai" title="Tải lại">↻</button><a class="btn" href="' + khungUrl(key) + '" target="_top">Mở riêng ↗</a>';
+  KH.el.hidden = false; D.documentElement.classList.add('tg-khoa');
+  var f = khungLay(key);
+  for(var x in KH.fr) if(TG.own(KH.fr, x) && KH.fr[x]) KH.fr[x].hidden = KH.fr[x] !== f;
+  var cho = KH.el.querySelector('.kh-cho'); if(cho) cho.hidden = f.getAttribute('data-nap') === '1';
+  if(key === 'gn' && f.getAttribute('data-nap') === '1') gnCan(A.tab === 'can');
+}
+
 /* ─────────── THẺ CÀI ĐẶT ─────────── */
 /* [BANCHUNG] bộ 3 app gà cùng 1 tài khoản: lối sang Gà Nòi (thư mục cha) và Cân Gà Pro */
 function theBo3(){
@@ -2486,6 +2650,9 @@ D.addEventListener('click', function(e){
       case 'saoLuu': saoLuu(); break;
       case 'khoiPhuc': var ip = $('#tg-tep'); if(ip){ ip.value = ''; ip.click(); } break;
       case 'theme': A.cai.theme = c; luuCai(); apTheme(); ve(); break;
+      case 'xemTien': chuyenTab('dan'); try{ var hh = $$('#tg-main .card h2').filter(function(x){ return /Lời lỗ cả trại/.test(x.textContent); })[0]; if(hh && hh.scrollIntoView) hh.scrollIntoView({ block:'start' }); }catch(e2){} break;
+      case 'canNguon': try{ localStorage.setItem('tgp_can_nguon', c === 'gn' ? 'gn' : 'cgp'); }catch(e2){} ve(); break;
+      case 'khungLai': (function(){ var k = khungKey(), f = KH.fr[k]; if(f){ try{ f.parentNode.removeChild(f); }catch(e3){} KH.fr[k] = null; } ve(); })(); break;
     }
   }catch(er){ baoLoi(er, 'bam ' + (t.getAttribute('data-a') || '')); toast('⚠ Có lỗi: ' + (er && er.message || er)); }
 });
@@ -2520,6 +2687,7 @@ Wn.TGP.phieuCuaDan = phieuCuaDan; Wn.TGP.duong = duong; Wn.TGP.laTho = laTho; Wn
 Wn.TGP.luuLua = luuLua; Wn.TGP.luuKho = luuKho; Wn.TGP.nkNgay = nkNgay; Wn.TGP.IT = IT; Wn.TGP.capNhatXuatCam = capNhatXuatCam; Wn.TGP.baoCaoText = baoCaoText; Wn.TGP.moSheet = moSheet; Wn.TGP.dongSheet = dongSheet;
 Wn.TGP.docDanRaw = docDanRaw; Wn.TGP.luuDanRaw = luuDanRaw; Wn.TGP.apTheme = apTheme; Wn.TGP.camKho = camKho;
 
+Wn.TGP.tinhTienTrai = tinhTienTrai; Wn.TGP.veThem = veThem; Wn.TGP.canNguon = canNguon; Wn.TGP.KH = KH;
 Wn.TGP.coChiChung = coChiChung; Wn.TGP.gvKho = gvKho; Wn.TGP.chungTrai = chungTrai; Wn.TGP.moChiChung = moChiChung;
 Wn.TGP.nhanPhieu = nhanPhieu; Wn.TGP.luuVe = luuVe; Wn.TGP.dsPhieu = dsPhieu;
 napTatCa(); apTheme();
@@ -2556,7 +2724,7 @@ var BAI = [
   { id:'canmau', ten:'Cân mẫu và độ đồng đều', tu:'can mau dong deu trong luong nang can nang', nd:
     'Mỗi tuần cân 10–20 con: nhập số con + tổng kg, hoặc gõ cân từng con để app tính độ đồng đều (% con trong khoảng ±10% bình quân).\nApp dùng cân mẫu để ước cân cả đàn, tính lại lượng cám, liều thuốc theo cân thật và dựng đường tăng trọng riêng của trại.', chi:'canmau' },
   { id:'lich', ten:'Lịch thuốc MT và lịch riêng', tu:'lich thuoc vaccine mt rieng lieu', nd:
-    'Lịch MT 120 ngày mở cho tài khoản có Gà Nòi: liều tính theo số con còn thật, cân chuẩn ngày đầu đợt, đúng như tin nhắc lịch Gà Nòi. Khi cân mẫu lệch chuẩn quá 10%, app thêm dòng 🎯 liều theo cân thật để tham khảo.\nTự soạn lịch: ⚙️ Cài đặt → Lịch riêng, mỗi dòng "ngày tuổi | việc | vac | ngưng N". Chọn lịch cho đàn ở Đàn → ✏️ Sửa.', chi:'lich' },
+    'Lịch MT 120 ngày mở cho tài khoản có Gà Nòi: liều tính theo số con còn thật, cân chuẩn ngày đầu đợt, đúng như tin nhắc lịch Gà Nòi. Khi cân mẫu lệch chuẩn quá 10%, app thêm dòng 🎯 liều theo cân thật để tham khảo.\nTự soạn lịch: Thêm → 🗓 Lịch riêng (hoặc Thêm → ⚙️ Cài đặt → Lịch riêng), mỗi dòng "ngày tuổi | việc | vac | ngưng N". Chọn lịch cho đàn ở Đàn → ✏️ Sửa.', chi:'lich' },
   { id:'ngung', ten:'Ngưng thuốc trước khi bán', tu:'ngung thuoc ban thit thoi gian ngung', nd:
     'Thuốc có ghi "ngưng thịt N ngày" (trong lịch MT, trong kho, hoặc ghi ở nhật ký) ⇒ app báo đỏ "chưa được bán thịt tới hết ngày …" và tự lùi ngày gợi ý bán.' },
   { id:'ban', ten:'Bán gà: tự trừ từ Cân Gà Pro', tu:'ban ga phieu can tru so con doanh thu khach', nd:
@@ -2576,13 +2744,15 @@ var BAI = [
   { id:'canhbao', ten:'Cảnh báo thông minh', tu:'canh bao bat thuong chet nhieu an giam cham lon', nd:
     'App tự để ý: chết bất thường so với 7 ngày trước, hao hụt cao, ăn giảm, lớn chậm so với chuẩn, đàn không đều, lâu chưa cân, quên ghi nhật ký, vaccine hôm nay / ngày mai, đang ngưng thuốc, cám sắp hết.' },
   { id:'tho', ten:'Chế độ thợ (người làm)', tu:'tho nguoi lam cong nhan an tien pin', nd:
-    'Máy của thợ: ⚙️ Cài đặt → 👷 Bật chế độ thợ, chọn tên, đặt PIN của chủ. Thợ chỉ thấy việc, ghi nhật ký, cân mẫu, xuất kho; không thấy tiền, giá, lời lỗ, cài đặt. Thoát phải nhập PIN.' },
+    'Máy của thợ: Thêm → 👷 Người làm (hoặc ⚙️ Cài đặt) → 👷 Bật chế độ thợ, chọn tên, đặt PIN của chủ. Thợ chỉ thấy việc, ghi nhật ký, cân mẫu, xuất kho; không thấy tiền, giá, lời lỗ, cài đặt, không mở Cân Gà Pro và Gà Nòi. Thoát phải nhập PIN.' },
   { id:'baocao', ten:'Gửi báo cáo qua Zalo, sao lưu', tu:'bao cao zalo gui sao luu khoi phuc tep', nd:
-    'Đàn → Chi tiết → 📤 Gửi báo cáo, hoặc ⚙️ Cài đặt → Gửi báo cáo cả trại: chọn Zalo để gửi. Sao lưu ra tệp và khôi phục ở ⚙️ Cài đặt.' },
+    'Đàn → Chi tiết → 📤 Gửi báo cáo, hoặc Thêm → 📤 Gửi báo cáo (cả trại): chọn Zalo để gửi. Sao lưu ra tệp và khôi phục ở Thêm → ⚙️ Cài đặt.' },
   { id:'dongbo', ten:'Nhiều máy, đồng bộ', tu:'dong bo nhieu may tai khoan mang offline lech khop giong nhau may khac', nd:
     'Đăng nhập cùng tài khoản trên nhiều máy: mọi máy khớp nhau từng con số — mọi lứa (cả lứa đã xong), nhật ký, cân mẫu, chi phí, phiếu bán, kho cám thuốc, cài đặt trại, danh sách đàn. Máy khác sửa là máy này thấy ngay khi có mạng.\n2 máy ghi cùng lúc không mất dữ liệu: app tự gộp. Mất mạng vẫn dùng bình thường, có mạng tự gửi lên.\nRiêng từng máy (không đồng bộ, đúng ý): chế độ thợ của máy đó, thẻ đang mở, lịch sử hỏi Trợ lý.\nThấy số lạ: nhắn Hỗ trợ — bên quản trị xem được sổ trại của bạn để kiểm và sửa giúp.' },
   { id:'goi', ten:'Mua gói, gia hạn: đi kèm Gà Nòi / Cân Gà Pro', tu:'mua goi gia han het han dung thu tra tien bao nhieu gia ban chung di kem bo 3 ga noi can ga pro khoa mo app', nd:
-    'Trại Gà Pro đi kèm Gà Nòi và Cân Gà Pro, cùng 1 tài khoản (cùng email):\n• Còn hạn Gà Nòi hoặc Cân Gà Pro ⇒ Trại tự mở theo hạn xa nhất, không trả thêm. Thẻ tài khoản ở ⚙️ Cài đặt ghi "đi kèm Gà Nòi" hoặc "đi kèm Cân Gà Pro".\n• Hết hạn ⇒ gia hạn Gà Nòi hoặc Cân Gà Pro bằng đúng email này; duyệt xong Trại tự mở sau vài giây (hoặc bấm 🔄 Kiểm tra lại).\n• Chưa dùng app gà nào ⇒ Trại cho dùng thử như thường.\n• Hết hạn chỉ khoá màn hình, dữ liệu trại vẫn còn nguyên.\nLối sang 2 app kia: ⚙️ Cài đặt → 🔗 Bộ 3 app gà.', chi:'bo3' },
+    'Trại Gà Pro đi kèm Gà Nòi và Cân Gà Pro, cùng 1 tài khoản (cùng email):\n• Còn hạn Gà Nòi hoặc Cân Gà Pro ⇒ Trại tự mở theo hạn xa nhất, không trả thêm. Thẻ tài khoản ở Thêm → ⚙️ Cài đặt ghi "đi kèm Gà Nòi" hoặc "đi kèm Cân Gà Pro".\n• Hết hạn ⇒ gia hạn Gà Nòi hoặc Cân Gà Pro bằng đúng email này; duyệt xong Trại tự mở sau vài giây (hoặc bấm 🔄 Kiểm tra lại).\n• Chưa dùng app gà nào ⇒ Trại cho dùng thử như thường.\n• Hết hạn chỉ khoá màn hình, dữ liệu trại vẫn còn nguyên.\nCân gà và Gà Nòi mở ngay trong Trại (xem bài "Trại là app chính"). Mở riêng từng app: Thêm → 🔗 Một tài khoản, đủ 3 app.', chi:'bo3' },
+  { id:'appchinh', ten:'Trại là app chính: Cân gà, Gà Nòi ở đâu', tu:'app chinh can ga pro ga noi o dau mo can tinh lieu thuoc thanh duoi nut vang the tien them cong cu cai dat tro ly', nd:
+    'Thanh dưới cùng: 🏠 Hôm nay · 🐔 Đàn · ⚖️ Cân (nút vàng ở giữa) · 📦 Kho · ▦ Thêm.\n• ⚖️ Cân: mở cân gà ngay trong Trại. Tài khoản có Cân Gà Pro ⇒ mở Cân Gà Pro; chỉ có Gà Nòi ⇒ mở cân có sẵn trong Gà Nòi. Có cả hai ⇒ chọn ở đầu màn cân, máy nhớ lựa chọn.\n• Gà Nòi (lịch thuốc, tính liều): Thêm → Thuốc, tính liều.\n• Đây là ĐÚNG app Cân Gà Pro / Gà Nòi chạy bên trong, cùng tài khoản: sổ cân, phiếu, khách, lịch thuốc vẫn là của chính app đó, không đổi con số nào. Bán xong, Trại tự trừ số con như cũ.\n• Bấm lần đầu mới tải (vài giây), sau đó chuyển qua lại tức thì. Nút ↻ tải lại, “Mở riêng ↗” mở app đó riêng.\n• Thẻ xanh đầu trang Hôm nay (chỉ chủ thấy): tiền cả trại tới hôm nay, nếu bán hết đàn đang nuôi, số con đang nuôi. Cùng 1 phép tính với 💰 Lời lỗ cả trại ở Đàn.\n• Trợ lý, Cài đặt, Lời lỗ cả trại, Chi chung, Lịch riêng, Gửi báo cáo, Người làm: ở mục Thêm.\n• Máy thợ: không có nút Cân, không mở Gà Nòi.', chi:'appchinh' },
   { id:'lamgiup', ten:'Trợ lý làm giúp bằng giọng nói', tu:'lam giup giong noi noi mic', nd:
     'Thẻ 🤖 Trợ lý → Làm giúp. Bấm 🎤 nói "chuồng 1 chết 3 con, ăn 2 bao cám, uống 60 lít nước" ⇒ app mở sẵn phiếu nhật ký đã điền, xem lại rồi bấm Lưu. Nói "cân 10 con được 12 ký rưỡi" ⇒ mở phiếu cân mẫu.' }
 ];
@@ -2594,7 +2764,8 @@ var CHI = {
   canmau:[{ tab:'nay', sel:'[data-a="canMau"]', chu:'Bấm ⚖️ Cân mẫu, nhập số con + tổng kg.' }],
   lich:[{ tab:'cai', sel:'[data-a="lichRieng"]', chu:'Soạn lịch riêng ở đây.' }],
   ban:[{ tab:'dan', sel:'[data-a="moLua"]', chu:'Bấm vào đàn để xem chi tiết.' }, { tab:'dan', sel:'[data-a="phan"][data-p="ban"]', chu:'Mục Bán: phiếu Cân Gà tự hiện ở đây.' }],
-  bo3:[{ tab:'cai', sel:'.tg-bo3', chu:'Bộ 3 app gà: bấm để mở Gà Nòi hoặc Cân Gà Pro, cùng tài khoản.' }],
+  bo3:[{ tab:'them', sel:'.tg-tk', chu:'Một tài khoản, đủ 3 app: mở riêng Gà Nòi hoặc Cân Gà Pro ở đây.' }, { tab:'cai', sel:'.tg-bo3', chu:'Trong Cài đặt cũng có lối sang 2 app kia.' }],
+  appchinh:[{ tab:'nay', sel:'#tg-nav [data-tab="can"]', chu:'Nút vàng ở giữa: mở cân gà ngay trong Trại.' }, { tab:'them', sel:'.tg-luoi [data-tab="gn"]', chu:'Gà Nòi (lịch thuốc, tính liều) ở mục Thêm.' }, { tab:'them', sel:'.tg-luoi [data-tab="ai"]', chu:'Trợ lý và Cài đặt cũng ở mục Thêm.' }],
   kho:[{ tab:'kho', sel:'[data-a="themMh"]', chu:'Bấm ➕ Mặt hàng để thêm cám, thuốc, vaccine.' }]
 };
 var T = { ds:null, i:0 };
@@ -2720,6 +2891,14 @@ function timBai(k){
 
 /* ─────────── 2. LÀM GIÚP ─────────── */
 function lamGiup(cau){
+  /* [APPCHINH] "mở cân", "mở Gà Nòi" ⇒ chuyển sang app đó ngay trong Trại (câu không có số ⇒ không lẫn với cân mẫu) */
+  var kk = kd(cau);
+  if(/(^|\s)mo(\s|$)/.test(kk) && !/\d/.test(kk) && /((^|\s)can(\s|$)|ga noi|tinh lieu)/.test(kk)){
+    if(P().laTho()) return { chu:'Máy thợ không mở Cân Gà Pro và Gà Nòi. Cân mẫu thì nói "cân 10 con được 12 ký".' };
+    var gn = /ga noi|tinh lieu/.test(kk);
+    setTimeout(function(){ P().chuyenTab(gn ? 'gn' : 'can'); }, 50);
+    return { chu:gn ? 'Đã mở Gà Nòi ngay trong Trại.' : 'Đã mở cân gà ngay trong Trại.' };
+  }
   var ds = P().danDangNuoi();
   if(!ds.length) return { chu:'Chưa có đàn nào. Thêm đàn trước nhé.' };
   var r = TG.hieuCau(cau, ds), fid = r.dan || (ds.length === 1 ? ds[0].id : '');
@@ -2832,7 +3011,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__cgpChay = true;
-const APP = "trai", TEN = "Trại Gà Pro", APP_VER = "2026-12-17-TGP1";
+const APP = "trai", TEN = "Trại Gà Pro", APP_VER = "2026-12-17-TGP2";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -2941,15 +3120,24 @@ const KEM = ["ganoi", "qtc", "canga"], TEN_KEM = { ganoi:"Gà Nòi", qtc:"Gà N�
 /* giấy phép MIỄN PHÍ cũ đời QTC19-20 (mienPhi + vinhVien) đã ngưng — Quản Trị coi là hết hạn ⇒ không mở Trại */
 function licKem(d){ return !d || (d.mienPhi === true && d.vinhVien === true) ? null : licNho(d); }
 function gopLic(lt, ds){
-  if(lt && lt.active === false) return lt;
+  if(lt && lt.active === false){ kemBao(ds, ""); return lt; }
   const now = nowEff(); let tot = null, tu = "";
   KEM.forEach(a => {
     const l = ds ? ds[a] : null; if(!l || !ST.con(ST.trangThai(l, now))) return;
     if(!tot || (l.vinhVien && !tot.vinhVien) || (!tot.vinhVien && !l.vinhVien && l.han > tot.han)){ tot = l; tu = a; }
   });
+  kemBao(ds, tu);
   if(!tot) return lt;
   if(lt && ST.con(ST.trangThai(lt, now)) && (lt.vinhVien || (!tot.vinhVien && lt.han >= tot.han))) return lt;
   return { active:true, vinhVien:tot.vinhVien === true, han:tot.vinhVien ? null : tot.han, trial:tot.trial === true, sai:false, kem:tu };
+}
+/* [APPCHINH] cho app biết tài khoản còn hạn app gà nào ⇒ mục Cân mở đúng Cân Gà Pro hay cân trong Gà Nòi (nhớ theo máy, chỉ để chọn khung) */
+function kemBao(ds, tu){
+  try{
+    const now = nowEff(), k = { tu:tu || "" };
+    KEM.forEach(a => { const l = ds ? ds[a] : null; k[a] = !!(l && ST.con(ST.trangThai(l, now))); });
+    window.TGP_KEM = k; localStorage.setItem("tgp_kem_v1", JSON.stringify(k));
+  }catch(e){}
 }
 function kemHtml(){
   const k = G.ln && G.ln.kem && ST.con(stHienTai()) ? TEN_KEM[G.ln.kem] : "";
@@ -3703,7 +3891,7 @@ setInterval(() => { if(!document.hidden && G.u){ danhGia(); if(Date.now() - (G.l
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "trai", APP_VERSION = "2026-12-17-TGP1";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "trai", APP_VERSION = "2026-12-17-TGP2";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3783,7 +3971,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"trai", fbTen:"[DEFAULT]", buildMac:"2026-12-17-TGP1", ver:"GTT3" };
+const GT = { app:"trai", fbTen:"[DEFAULT]", buildMac:"2026-12-17-TGP2", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
@@ -4349,7 +4537,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"trai", fbTen:"[DEFAULT]", ten:"Trại Gà Pro", buildMac:"2026-12-17-TGP1", ver:"KX1" };
+const KX = { app:"trai", fbTen:"[DEFAULT]", ten:"Trại Gà Pro", buildMac:"2026-12-17-TGP2", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
