@@ -554,6 +554,216 @@ const G=[
 
 window.GN = { S:S, W:W, TC:TC, G:G };
 })();
+/* [VAOTRAI] bộ lịch + thuốc của Gà Nòi QTC — Trại theo đúng app Gà Nòi mà khách dùng */
+(function(){
+'use strict';
+/* chép NGUYÊN VĂN từ app Gà Nòi QTC (kho MINH-TRI): lịch 120 ngày S, trọng lượng chuẩn W, màu TC, danh mục thuốc G.
+   [VAOTRAI] Trại mở từ Gà Nòi QTC (hoặc tài khoản chỉ có QTC) ⇒ dùng bộ này, đúng như app QTC. */
+const S=[
+  {d:1,m:"MT1 (1/4)",e:"—",t:"ks",n:"0.11 g/kg · gà mới về"},
+  {d:2,m:"MT1 (2/4)",e:"MT12 NHẸ",t:"ks",n:"0.11 g/kg"},
+  {d:3,m:"MT1 (3/4)",e:"MT12 NHẸ",t:"ks",n:"0.11 g/kg"},
+  {d:4,m:"MT1 (4/4)",e:"MT12 NHẸ",t:"ks",n:"0.11 g/kg"},
+  {d:5,m:"💉 VAC DỊCH TẢ NHỎ",e:"MT8+MT9+MT11",t:"vac",n:"Sáng: vaccine dịch tả nhỏ · Chiều: MT8+MT9+MT11 đệm sau vaccine · ⚠ Không dùng thêm thuốc nào khác"},
+  {d:6,m:"MT12 MẠNH",e:"—",t:"eo-h",n:""},
+  {d:7,m:"MT7 (1/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:8,m:"MT7 (2/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:9,m:"MT7 (3/3)",e:"—",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:10,m:"💉 VAC GUMBORO",e:"MT8+MT9+MT11",t:"vac",n:"Sáng: vaccine Gumboro · Chiều: MT8+MT9+MT11 hồi sau MT7 · ⚠ Không dùng thêm thuốc nào khác"},
+  {d:11,m:"MT12 MẠNH",e:"—",t:"eo-h",n:""},
+  {d:12,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:13,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:14,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT21"},
+  {d:15,m:"💉 VAC ĐẬU",e:"—",t:"vac",n:"⚠ KHÔNG THUỐC KHÁC"},
+  {d:16,m:"MT3 (1/3)",e:"MT12 NHẸ",t:"ks",n:"0.08 g/kg"},
+  {d:17,m:"MT3 (2/3)",e:"MT12 NHẸ",t:"ks",n:"0.08 g/kg"},
+  {d:18,m:"MT3 (3/3)",e:"MT12 NHẸ",t:"ks",n:"0.08 g/kg"},
+  {d:19,m:"💉 VAC TẢ LẦN 2",e:"MT8+MT9+MT11",t:"vac",n:"Sáng: vaccine tả lần 2 · Chiều: MT8+MT9+MT11 đệm sau vaccine · ⚠ Không dùng thêm thuốc nào khác"},
+  {d:20,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:21,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:22,m:"MT12 MẠNH",e:"—",t:"eo-h",n:""},
+  {d:23,m:"💉 VAC H5N1",e:"MT8+MT9+MT11",t:"vac",n:"Sáng: vaccine H5N1 · Chiều: MT8+MT9+MT11 đệm sau vaccine · ⚠ Không dùng thêm thuốc nào khác"},
+  {d:24,m:"MT2+MT3 (1/3)",e:"—",t:"ks",n:"MT2·0.04 + MT3·0.08 g/kg"},
+  {d:25,m:"MT2+MT3 (2/3)",e:"MT12 NHẸ",t:"ks",n:"MT2·0.04 + MT3·0.08 g/kg"},
+  {d:26,m:"MT2+MT3 (3/3)",e:"MT12 NHẸ",t:"ks",n:"MT2·0.04 + MT3·0.08 g/kg"},
+  {d:27,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT2+MT3"},
+  {d:28,m:"MT6 (1/2)",e:"—",t:"sg",n:"0.14 g/kg"},
+  {d:29,m:"MT6 (2/2)",e:"MT12 NHẸ",t:"sg",n:"0.14 g/kg"},
+  {d:30,m:"MT7 (1/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:31,m:"MT7 (2/3)",e:"—",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:32,m:"MT7 (3/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:33,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT7"},
+  {d:34,m:"MT1 (1/3)",e:"MT12 NHẸ",t:"ks",n:"0.11 g/kg · ★ Khóa Coryza"},
+  {d:35,m:"MT1 (2/3)",e:"MT12 NHẸ",t:"ks",n:"0.11 g/kg"},
+  {d:36,m:"MT1 (3/3)",e:"MT12 NHẸ",t:"ks",n:"0.11 g/kg"},
+  {d:37,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:38,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:39,m:"💉 VAC NEWCASTLE CHỦNG M",e:"—",t:"vac",n:"⚠ KHÔNG THUỐC KHÁC"},
+  {d:40,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi MT21 + đệm sau vaccine"},
+  {d:41,m:"MT4+MT3 (1/3)",e:"MT12 NHẸ",t:"ks",n:"MT4·0.14 + MT3·0.08 g/kg · ★ KHÓA CORYZA"},
+  {d:42,m:"MT4+MT3 (2/3)",e:"MT12 NHẸ",t:"ks",n:"MT4·0.14 + MT3·0.08 g/kg · ★ KHÓA CORYZA"},
+  {d:43,m:"MT4+MT3 (3/3)",e:"MT12 NHẸ",t:"ks",n:"MT4·0.14 + MT3·0.08 g/kg · ★ KHÓA CORYZA"},
+  {d:44,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT4+MT3"},
+  {d:45,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:46,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:47,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT21"},
+  {d:48,m:"MT19 (1/3)",e:"MT12 VỪA",t:"ks",n:"Florfenicol·0.08 + Doxycycline·0.06 g/kg"},
+  {d:49,m:"MT19 (2/3)",e:"MT12 VỪA",t:"ks",n:"Florfenicol·0.08 + Doxycycline·0.06 g/kg"},
+  {d:50,m:"MT19 (3/3)",e:"MT12 VỪA",t:"ks",n:"Florfenicol·0.08 + Doxycycline·0.06 g/kg"},
+  {d:51,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi MT19 + đệm MT6"},
+  {d:52,m:"MT6 (1/2)",e:"MT12 NHẸ",t:"sg",n:"0.14 g/kg"},
+  {d:53,m:"MT6 (2/2)",e:"MT12 NHẸ",t:"sg",n:"0.14 g/kg"},
+  {d:54,m:"MT2+MT3 (1/3)",e:"MT12 NHẸ",t:"ks",n:"MT2·0.04 + MT3·0.08 g/kg"},
+  {d:55,m:"MT2+MT3 (2/3)",e:"MT12 NHẸ",t:"ks",n:"MT2·0.04 + MT3·0.08 g/kg"},
+  {d:56,m:"MT2+MT3 (3/3)",e:"MT12 NHẸ",t:"ks",n:"MT2·0.04 + MT3·0.08 g/kg"},
+  {d:57,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT2+MT3"},
+  {d:58,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:59,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:60,m:"MT7 (1/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:61,m:"MT7 (2/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:62,m:"MT7 (3/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:63,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT7"},
+  {d:64,m:"MT12 MẠNH",e:"—",t:"eo-h",n:""},
+  {d:65,m:"MT12 MẠNH",e:"—",t:"eo-h",n:""},
+  {d:66,m:"MT19 (1/3)",e:"MT12 VỪA",t:"ks",n:"Florfenicol·0.08 + Doxycycline·0.06 g/kg"},
+  {d:67,m:"MT19 (2/3)",e:"MT12 VỪA",t:"ks",n:"Florfenicol·0.08 + Doxycycline·0.06 g/kg"},
+  {d:68,m:"MT19 (3/3)",e:"MT12 VỪA",t:"ks",n:"Florfenicol·0.08 + Doxycycline·0.06 g/kg"},
+  {d:69,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT19"},
+  {d:70,m:"MT6 (1/2)",e:"MT12 NHẸ",t:"sg",n:"★ Cắt giun kim (trung gian đầu đen) trước MT7 · 0.14 g/kg"},
+  {d:71,m:"MT6 (2/2)",e:"MT12 NHẸ",t:"sg",n:"0.14 g/kg · cặp với MT7 N81-83"},
+  {d:72,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"★ VÁ CẦU TRÙNG #1 · 1 ml/7kg"},
+  {d:73,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:74,m:"MT2 (1/2)",e:"MT12 NHẸ",t:"ks",n:"★ CHẶN CORYZA CUỐI · 0.04 g/kg"},
+  {d:75,m:"MT2 (2/2)",e:"MT12 NHẸ",t:"ks",n:"0.04 g/kg"},
+  {d:76,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT6"},
+  {d:77,m:"MT15 (1/3)",e:"MT12 NHẸ",t:"ks",n:"⚠ BLOCK DUY NHẤT · 0.04 g/kg"},
+  {d:78,m:"MT15 (2/3)",e:"MT12 NHẸ",t:"ks",n:"0.04 g/kg"},
+  {d:79,m:"MT15 (3/3)",e:"MT12 NHẸ",t:"ks",n:"0.04 g/kg"},
+  {d:80,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT15"},
+  {d:81,m:"MT7 (1/3)",e:"—",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:82,m:"MT7 (2/3)",e:"MT12 NHẸ",t:"mtndz",n:"Diệt đầu đen · cặp với MT6 N70-71"},
+  {d:83,m:"MT7 (3/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:84,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT7"},
+  {d:85,m:"MT12 MẠNH",e:"MT16 MẠNH",t:"day",n:"★ V6X: thay MT13 · 10–12 ml/kg cám"},
+  {d:86,m:"MT12 MẠNH",e:"MT16 MẠNH",t:"day",n:"10–12 ml/kg cám"},
+  {d:87,m:"MT3 (1/3)",e:"MT12 NHẸ",t:"ks",n:"0.08 g/kg"},
+  {d:88,m:"MT3 (2/3)",e:"MT12 NHẸ",t:"ks",n:"0.08 g/kg"},
+  {d:89,m:"MT3 (3/3)",e:"MT12 NHẸ",t:"ks",n:"0.08 g/kg"},
+  {d:90,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT3"},
+  {d:91,m:"MT12 MẠNH",e:"MT16 MẠNH",t:"day",n:"★ V6X: thay MT13 · 10–12 ml/kg cám"},
+  {d:92,m:"MT12 MẠNH",e:"MT16 MẠNH",t:"day",n:"10–12 ml/kg cám"},
+  {d:93,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"★ VÁ CẦU TRÙNG #2 · 1 ml/7kg · ruột nghỉ"},
+  {d:94,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:95,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT21 (cầu trùng)"},
+  {d:96,m:"MT12 VỪA",e:"MT16 MẠNH",t:"day",n:"10–12 ml/kg cám"},
+  {d:97,m:"MT12 NHẸ",e:"—",t:"eo-l",n:""},
+  {d:98,m:"MT6 (1/2)",e:"MT12 NHẸ",t:"sg",n:"★ Cắt giun kim trước MT7 N104-106 · 0.14 g/kg"},
+  {d:99,m:"MT6 (2/2)",e:"MT12 NHẸ",t:"sg",n:"0.14 g/kg"},
+  {d:100,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi MT6 1/2"},
+  {d:101,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi MT6 2/2"},
+  {d:102,m:"MT12 MẠNH",e:"MT16 MẠNH",t:"day",n:"★ V6X: thay MT13 · 10–12 ml/kg cám"},
+  {d:103,m:"MT12 MẠNH",e:"MT16 MẠNH",t:"day",n:"10–12 ml/kg cám"},
+  {d:104,m:"MT7 (1/3)",e:"—",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:105,m:"MT7 (2/3)",e:"MT12 NHẸ",t:"mtndz",n:"Khóa đầu đen cuối lứa"},
+  {d:106,m:"MT7 (3/3)",e:"MT12 NHẸ",t:"mtndz",n:"1 viên/8.3kg"},
+  {d:107,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:"Hồi sau MT7"},
+  {d:108,m:"MT12 VỪA",e:"MT16 VỪA",t:"day",n:"10–11 ml/kg cám"},
+  {d:109,m:"MT21 (1/2)",e:"MT12 NHẸ",t:"tutr",n:"★ VÁ CẦU TRÙNG #3 · 1 ml/7kg"},
+  {d:110,m:"MT21 (2/2)",e:"MT12 NHẸ",t:"tutr",n:"1 ml/7kg"},
+  {d:111,m:"MT12 VỪA",e:"MT16 VỪA",t:"day",n:"10–11 ml/kg cám"},
+  {d:112,m:"MT12 MẠNH",e:"MT16 MẠNH",t:"day",n:"12 ml/kg cám"},
+  {d:113,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:""},
+  {d:114,m:"MT12 NHẸ",e:"MT16 GIỮ ĂN",t:"day",n:"8–9 ml/kg cám"},
+  {d:115,m:"MT12 VỪA",e:"MT16 MẠNH",t:"day",n:"12 ml/kg cám"},
+  {d:116,m:"MT8+MT9+MT11",e:"—",t:"hoi",n:""},
+  {d:117,m:"MT12 NHẸ",e:"MT16 GIỮ ĂN",t:"day",n:"8–9 ml/kg cám"},
+  {d:118,m:"MT12 VỪA",e:"MT16 MAX",t:"day",n:"⚠ 13 ml/kg · ăn tốt + chai dưới 7 ngày"},
+  {d:119,m:"MT12 NHẸ",e:"NƯỚC SẠCH",t:"eo-l",n:"🏁 NGÀY XUẤT BÁN"},
+  {d:120,m:"MT12 NHẸ",e:"NƯỚC SẠCH",t:"eo-l",n:"🏁 Dự phòng nếu chưa xuất bán N119"}
+];
+const W={
+1:0.040,2:0.052,3:0.064,4:0.077,5:0.089,6:0.101,7:0.113,8:0.126,9:0.138,10:0.150,
+11:0.164,12:0.178,13:0.192,14:0.206,15:0.220,16:0.233,17:0.247,18:0.260,19:0.273,20:0.287,
+21:0.300,22:0.313,23:0.327,24:0.340,25:0.350,26:0.360,27:0.370,28:0.380,29:0.390,30:0.400,
+31:0.410,32:0.420,33:0.430,34:0.440,35:0.450,36:0.460,37:0.470,38:0.480,39:0.490,40:0.500,
+41:0.510,42:0.520,43:0.530,44:0.540,45:0.550,46:0.580,47:0.610,48:0.640,49:0.670,50:0.700,
+51:0.725,52:0.750,53:0.775,54:0.800,55:0.817,56:0.833,57:0.850,58:0.867,59:0.883,60:0.900,
+61:0.920,62:0.940,63:0.960,64:0.980,65:1.000,66:1.020,67:1.040,68:1.060,69:1.080,70:1.100,
+71:1.120,72:1.140,73:1.160,74:1.180,75:1.200,76:1.220,77:1.240,78:1.260,79:1.280,80:1.300,
+81:1.320,82:1.340,83:1.360,84:1.380,85:1.400,86:1.420,87:1.440,88:1.460,89:1.480,90:1.500,
+91:1.520,92:1.540,93:1.560,94:1.580,95:1.600,96:1.620,97:1.640,98:1.660,99:1.680,100:1.700,
+101:1.720,102:1.740,103:1.760,104:1.780,105:1.800,106:1.820,107:1.840,108:1.860,109:1.880,110:1.900,
+111:1.920,112:1.940,113:1.960,114:1.980,115:2.000,116:2.020,117:2.040,118:2.060,119:2.080,120:2.100
+};
+const TC={
+  "eo-h":{lb:"MT12 MẠNH",c:"#FF4500"},
+  "eo-m":{lb:"MT12 VỪA", c:"#FF8C00"},
+  "eo-l":{lb:"MT12 NHẸ", c:"#FFB347"},
+  "ks":  {lb:"KHÁNG SINH",c:"#4A90E2"},
+  "tutr":{lb:"MT21",       c:"#00CED1"},
+  "mtndz":{lb:"MT7",      c:"#A855F7"},
+  "sg":  {lb:"MT6",       c:"#14B8A6"},
+  "hoi": {lb:"HỒI RUỘT+GAN",c:"#22C55E"},
+  "vac": {lb:"VACCINE",   c:"#EF4444"},
+  "day": {lb:"MT12+MT16", c:"#EC4899"},
+};
+const G=[
+ {cat:"A",items:[
+  {c:"MT1",nm:"CLAVET",f:"0.11 g/kg/ngày · Amox+Clav",tp:"wt",d:0.11,u:"g"},
+  {c:"MT2",nm:"TYLOSIN 50%",f:"0.04 g/kg/ngày · CRD·ORT·Coryza",tp:"wt",d:0.04,u:"g"},
+  {c:"MT3",nm:"SUPER DOXY",f:"0.08 g/kg/ngày · Doxycycline",tp:"wt",d:0.08,u:"g"},
+  {c:"MT4",nm:"SU99",f:"0.14 g/kg/ngày · Sulpha cầu trùng",tp:"wt",d:0.14,u:"g"},
+  {c:"MT14",nm:"FLORFENICOL",f:"0.08 g/kg/ngày · viêm phổi·ORT nặng",tp:"wt",d:0.08,u:"g"},
+  {c:"MT15",nm:"ENROFLOXACIN",f:"0.04 g/kg/ngày · E.coli·thương hàn",tp:"wt",d:0.04,u:"g",w:"Tối đa 1 block/lứa · không dùng sau N90"},
+  {c:"MT20",nm:"TILMICOSIN 20%",f:"0.125 g/kg/ngày · 25mg/kg · CRD·ORT·Coryza·hen gà",tp:"wt",d:0.125,u:"g",keyFixed:"MT20_20",w:"Trần 0.15 g/kg (30mg/kg) · KHÔNG tiêm · ngừng thịt 14 ngày"},
+  {c:"MT19",nm:"FLORFENICOL + DOXYCYCLINE",f:"Florfenicol 0.08 g/kg/ngày + Doxycycline 0.06 g/kg/ngày",tp:"combo",keyFixed:"MT19_19",u:"g",parts:[{n:"FLORFENICOL",d:0.08},{n:"DOXYCYCLINE",d:0.06}]},
+  {c:"MT22",nm:"ENROFLOXACIN + TILMICOSIN",f:"Enrofloxacin 0.04 g/kg/ngày + Tilmicosin 0.125 g/kg/ngày · CRD·ORT ghép E.coli",tp:"combo",keyFixed:"MT22_22",u:"g",tag:"MT15+MT20",parts:[{n:"MT15 · ENROFLOXACIN",d:0.04},{n:"MT20 · TILMICOSIN",d:0.125}],pl:["MT15","MT20"],il:["Enrofloxacin","Tilmicosin"],sl:"MT15 + MT20",w:"MT22 = MT15 (Enrofloxacin) + MT20 (Tilmicosin) dùng CHUNG NGÀY · GIỮ NGUYÊN liều gốc từng mã (0.04 và 0.125 g/kg) · KHÔNG cộng dồn · KHÔNG tăng liều. Trần Tilmicosin 0.15 g/kg (30 mg/kg) · KHÔNG tiêm. MT15 tối đa 1 block/lứa · không dùng sau N90. Ngừng thịt lấy mốc DÀI NHẤT (Tilmicosin = 14 ngày). Pha nước sáng, uống hết trong 4–6h. KHÔNG chung ngày với MT13/acid mạnh · KHÔNG chung cữ men. Đợt dùng 3–5 ngày · sau đợt: MT8+MT9+MT11 hồi 2 ngày."}
+ ]},
+ {cat:"B",items:[
+  {c:"MT5",nm:"VICOX TOLTRA",f:"1 ml / 3.5 kg · Toltrazuril",tp:"wt",d:0.2857,u:"ml"},
+  {c:"MT21",nm:"TOLTRAZURIL ĐẬM ĐẶC 2×",f:"1 ml / 7 kg + 5% bù hao hụt khi cho uống = 0.15 ml/kg · nồng độ GẤP ĐÔI MT5 → dùng NỬA số ml",tp:"wt",d:0.15,u:"ml",keyFixed:"MT21_21",tag:"2× MT5",w:"MT21 = MT5 đậm đặc gấp 2 lần. Số ml MT21 = 1/2 số ml MT5 → lượng hoạt chất vào gà KHÔNG đổi. Số ml hiển thị ĐÃ CỘNG SẴN +5% bù hao hụt khi cho gà uống · KHÔNG cộng thêm lần nữa. KHÔNG nhân đôi liều · KHÔNG dùng chung MT5 trong cùng ngày. Lịch dùng vẫn như MT5 (2 ngày liên tiếp)."},
+  {c:"MT6",nm:"BIO GIUN SÁN",f:"0.14 g/kg × 2 ngày · Fenbendazole",tp:"wt",d:0.14,u:"g"},
+  {c:"MT7",nm:"METRONIDAZOLE",f:"1 viên / 8.3 kg · đầu đen·manh tràng",tp:"tab",d:8.3,u:"viên"},
+  {c:"MT17",nm:"APEX-T v5.0",f:"4 mức · ĐẦU ĐEN (thay MT7) · g/kg thể trọng",tp:"multi",base:"wt",u:"g",multi:[
+    {tag:"PHÒNG", d:0.25, sub:"≈0.5% cám"},
+    {tag:"Ổ DỊCH",d:0.4,  sub:"cả đàn tiếp xúc"},
+    {tag:"TRỊ",   d:0.5,  sub:"5–7 ngày · ≈1% cám"},
+    {tag:"NẠP/MAX",d:0.6, sub:"trần",w:"KHÔNG vượt 0.6 g/kg/ngày · đợt trị ≤7 ngày · không chung men/MT13"}
+  ]}
+ ]},
+ {cat:"C",items:[
+  {c:"MT8",nm:"BIO LACTOMIN",f:"Tổng cám/ngày × 0.6 · men cam",tp:"fg",d:0.6,u:"g"},
+  {c:"MT9",nm:"ECO GENESIS A100",f:"Tổng cám/ngày × 0.6 · Bacillus",tp:"fg",d:0.6,u:"g"},
+  {c:"MT10",nm:"PERMASOL-500",f:"0.10 g/kg/ngày · điện giải",tp:"wt",d:0.10,u:"g"},
+  {c:"MT11",nm:"LIVER DETOX",f:"N1-2: 0.09–0.12 · N3: 0.07–0.08 · N4-5: 0.05–0.06 ml/kg",tp:"tap",ds:[[0.09,0.12],[0.07,0.08],[0.05,0.06]],u:"ml"},
+  {c:"MT23",nm:"GLUCOSE + PERMASOL-500",f:"Glucose 0.8 g/kg/ngày + Permasol-500 0.10 g/kg/ngày · năng lượng + điện giải",tp:"combo",keyFixed:"MT23_23",u:"g",tag:"GLUCOSE+ĐIỆN GIẢI",parts:[{n:"GLUCOSE",d:0.8},{n:"PERMASOL-500",d:0.10}],pl:["GLUCOSE","PERMASOL"],il:["GLUCOSE","PERMASOL-500"],sl:"GLUCOSE + PERMASOL",w:"MT23 = GLUCOSE + PERMASOL-500 pha CHUNG BỒN, uống cùng lúc · GIỮ NGUYÊN liều gốc từng mã (Glucose 0.8 · PERMASOL-500 0.10 g/kg) · KHÔNG cộng dồn · KHÔNG tăng liều. Glucose bắt buộc đi kèm natri của PERMASOL-500 mới hấp thu được; dùng glucose một mình sẽ kéo nước vào ruột gây tiêu chảy. Pha nước buổi sáng, uống hết trong 4–6h rồi XẢ và súc máng (nước đường để lâu sẽ lên men, nhớt đường ống). Trời nóng trên 33°C gà uống gấp đôi nên phải hạ g/L còn một nửa để giữ đúng 0.8 g/kg. TRẦN: glucose 2.5 g/kg/ngày · nồng độ nước 50 g/L. KHÔNG chung cữ MT12/MT18 (EO) · KHÔNG chung chlorine hay sát trùng nước · KHÔNG chung cữ MT13/acid mạnh. KHÔNG dùng khi đang bùng cầu trùng hoặc đang trị MT17. Đợt dùng 3–5 ngày, tối đa 7 ngày, nghỉ ít nhất 5 ngày. Glucose monohydrate chỉ đạt 91% nên số cân phải nhân 1.1."}
+ ]},
+ {cat:"D",items:[
+  {c:"MT12",nm:"MT-EO",f:"3 mức cường độ · chung 1 chai",tp:"multi",base:"wt",u:"ml",multi:[
+    {tag:"NHẸ", d:0.06, sub:"pha 1ml/15L"},
+    {tag:"VỪA", d:0.07, sub:"pha 1ml/12L"},
+    {tag:"MẠNH",d:0.08, sub:"pha 1ml/10L"}
+  ]},
+  {c:"MT13",nm:"MT-ACID",f:"3 mức cường độ · chung 1 chai",tp:"multi",base:"wt",u:"ml",multi:[
+    {tag:"DUY TRÌ",d:0.0575,sub:"0.055–0.060 ml/kg"},
+    {tag:"CHUẨN", d:0.065, sub:"0.065 ml/kg"},
+    {tag:"CA NẶNG",d:0.0725,sub:"0.070–0.075 ml/kg",w:"Chỉ 1–2 ngày · không vượt 0.080 ml/kg"}
+  ]},
+  {c:"MT16",nm:"HYBRID PRO",f:"3 mức · batch = cám × 40% · chung 1 chai",tp:"multi",base:"feed",u:"ml",multi:[
+    {tag:"GIỮ ĂN",d:8.5,sub:"8–9 ml/kg cám"},
+    {tag:"MẠNH", d:11, sub:"10–12 ml/kg cám"},
+    {tag:"MAX",  d:13, sub:"13 ml/kg cám",w:"Chỉ 5–7 ngày cuối · chai <7 ngày"}
+  ]},
+  {c:"MT18",nm:"MT12-B (+TỎI)",f:"3 mức · EO luân phiên khác trục · ml/kg thể trọng",tp:"multi",base:"wt",u:"ml",multi:[
+    {tag:"NHẸ",  d:0.05,  sub:"0.045–0.055 · pha 1ml/15–18L"},
+    {tag:"CHUẨN",d:0.06,  sub:"0.055–0.065 · pha 1ml/13–15L"},
+    {tag:"MẠNH", d:0.0725,sub:"0.070–0.075 · pha 1ml/10–12L",w:"Tối đa 2 ngày · KHÔNG vượt 0.080 ml/kg · không chung chlorine/acid mạnh"}
+  ]}
+ ]}
+];
+
+window.GN_BO = { ganoi:window.GN, qtc:{ S:S, W:W, TC:TC, G:G } };
+})();
 </script>
 <script id="tg-nlc">
 var NLC = (function(){
@@ -1444,7 +1654,7 @@ return { gopDS:gopDS, giong:giong };
 if(typeof module !== 'undefined' && module.exports) module.exports = GN_GOP;
 </script>
 <script id="tg-app-js">
-window.TGP_VER = '2026-12-17-TGP2';
+window.TGP_VER = '2026-12-17-TGP3';
 /* ═══════════════════════════════════════════════════════════════════════════════════════════
    TRẠI GÀ PRO — PHẦN APP (giao diện + dữ liệu trên máy). Chạy được không cần mạng.
    Nối liền:
@@ -1457,12 +1667,23 @@ window.TGP_VER = '2026-12-17-TGP2';
 (function(){
 'use strict';
 var Wn = window, D = document;
-var APP_BAN = 'TGP2';
+var APP_BAN = 'TGP3';
 var K = { dan:'MT_FLOCKS_V1', lua:'tgp_lua_v1', kho:'tgp_kho_v1', cai:'tgp_cai_v1', ve:'tgp_ve_v1', tho:'tgp_tho_v1', ui:'tgp_ui_v1',
           hist:'canga_v1_hist', mt:'tgp_mt_v1' };
-var GN = Wn.GN, IT = [];
-GN.G.forEach(function(c){ c.items.forEach(function(i){ IT.push(i); }); });
-TG.datBangChuan(GN.W); TG.datDanhMuc(GN.G);
+/* [VAOTRAI] lịch + danh mục thuốc theo ĐÚNG app Gà Nòi khách dùng (Gà Nòi QT hay QTC, xem gnNguon). Liều/kg 2 app như nhau;
+   khác: tên thuốc, và QT cho thêm MT12 NHẸ buổi chiều ngày 1, 24, 31 (QTC không ⇒ đợt MT12 của QTC bắt đầu ngày 2, 25, 32 nên ml theo cân ngày đó). Giấy phép đổi ⇒ ve() tự đổi bộ. */
+var GN_BO = Wn.GN_BO || { ganoi:Wn.GN }, GN = null, GN_NGUON = '', IT = [];
+function apGN(){
+  var n = gnNguon(); if(!GN_BO[n]) n = 'ganoi';
+  if(GN && n === GN_NGUON) return false;
+  GN_NGUON = n; GN = GN_BO[n]; Wn.GN = GN;
+  IT.length = 0; GN.G.forEach(function(c){ c.items.forEach(function(i){ IT.push(i); }); });
+  TG.datBangChuan(GN.W); TG.datDanhMuc(GN.G);
+  return true;
+}
+/* [VAOTRAI] nhớ app Gà Nòi vừa mở Trại (QT hay QTC) ⇒ Trại trong Cân Gà Pro mở đúng app Gà Nòi đó */
+(function(){ var nha = nhaTrai(); if(nha === 'GA-NOI' || nha === 'MINH-TRI'){ try{ localStorage.setItem('tgp_gn_cuoi', nha === 'MINH-TRI' ? 'qtc' : 'ganoi'); }catch(e){} } })();
+apGN();
 var ID_DAN = /^[^'"\\<>]{1,100}$/;
 
 /* ─────────── TIỆN ÍCH ─────────── */
@@ -1731,6 +1952,7 @@ function veTop(){
     + '<div class="tg-ngay">' + thu + ', ' + TG.dmy(homNay()) + '<br><span class="tg-dot ' + dot + '"></span>' + esc(A.dongBoChu || (A.uid ? 'Đang nối…' : 'Chỉ trên máy này')) + '</div>';
 }
 function ve(){
+  apGN();
   _bo = {};
   try{
     veTop(); veNav();
@@ -2389,7 +2611,7 @@ function moNhapXuat(id, dau){
 function kem(){ var k = Wn.TGP_KEM; if(!k || typeof k !== 'object') k = LS('tgp_kem_v1', null); return k && typeof k === 'object' ? k : {}; }
 function veThem(){
   var tho = laTho(), k = kem(), o = [];
-  if(!tho) o.push(['can', 'tab', 'Cân gà', 'Cân Gà Pro', 'vang'], ['gn', 'tab', 'Thuốc, tính liều', 'Gà Nòi', '']);
+  if(!tho) o.push(['can', 'tab', 'Cân gà', 'Cân Gà Pro', 'vang'], ['gn', 'tab', 'Thuốc, tính liều', gnNguon() === 'qtc' ? 'Gà Nòi QTC' : 'Gà Nòi QT', '']);
   o.push(['ai', 'tab', 'Trợ lý', 'hỏi, làm giúp', '']);
   if(!tho) o.push(['tien', 'xemTien', 'Lời lỗ cả trại', 'mọi lứa', ''], ['chung', 'chiChung', 'Chi chung trại', 'điện, công', ''], ['lich', 'lichRieng', 'Lịch riêng', 'thuốc, vaccine', ''],
     ['bao', 'baoCao', 'Gửi báo cáo', 'cả trại', ''], ['tho', 'tab:cai', 'Người làm', 'chế độ thợ', '']);
@@ -2407,9 +2629,22 @@ function veThem(){
   return h;
 }
 /* khung app: 'cgp' = Cân Gà Pro bán riêng · 'gn' = Gà Nòi (QT hoặc QTC theo tài khoản; cân nằm sẵn trong Gà Nòi) */
-var URL_APP = { cgp:'../../can-ga-pro/', ganoi:'../', qtc:'../../MINH-TRI/' };
+var URL_APP = { cgp:'../../can-ga-pro/', ganoi:'../../GA-NOI/', qtc:'../../MINH-TRI/' };   /* [VAOTRAI] tính từ gốc trang ⇒ đúng cả khi Trại nằm trong GA-NOI, MINH-TRI hay can-ga-pro */
 var KH = { el:null, fr:{}, quan:null };
-function gnNguon(){ var k = kem(); return (k.tu === 'qtc' || (!k.ganoi && k.qtc)) ? 'qtc' : 'ganoi'; }
+/* [VAOTRAI] Gà Nòi nào: Trại nằm trong app nào thì mở ĐÚNG app đó (vào từ Gà Nòi QTC ⇒ QTC, từ Gà Nòi QT ⇒ QT).
+   Chỉ đổi khi giấy phép trên máy cho thấy tài khoản CHỈ có app kia. Trại trong Cân Gà Pro ⇒ theo giấy phép như trước. */
+function nhaTrai(){ var m = /\/(GA-NOI|MINH-TRI|can-ga-pro)\/trai\//i.exec(location.pathname || ''); return m ? m[1].toUpperCase() : ''; }
+function gnNguon(){
+  var k = kem(), nha = nhaTrai();
+  if(nha === 'MINH-TRI') return (k.ganoi && !k.qtc) ? 'ganoi' : 'qtc';
+  if(nha === 'GA-NOI') return (k.qtc && !k.ganoi) ? 'qtc' : 'ganoi';
+  /* Trại trong Cân Gà Pro: tài khoản chỉ có 1 app Gà Nòi ⇒ app đó; có cả 2 (hoặc chủ phần mềm) ⇒ app Gà Nòi máy này mở Trại gần nhất */
+  if(k.qtc && !k.ganoi) return 'qtc';
+  if(k.ganoi && !k.qtc) return 'ganoi';
+  var cuoi = ''; try{ cuoi = localStorage.getItem('tgp_gn_cuoi') || ''; }catch(e){}
+  if(cuoi === 'qtc' || cuoi === 'ganoi') return cuoi;
+  return k.tu === 'qtc' ? 'qtc' : 'ganoi';
+}
 function coGn(){ var k = kem(); return !!(k.ganoi || k.qtc); }
 /* Cân mở app nào: tài khoản có Cân Gà Pro (hoặc chưa có app gà nào) ⇒ Cân Gà Pro; chỉ có Gà Nòi ⇒ cân trong Gà Nòi.
    Có cả hai ⇒ chọn được, nhớ theo máy. Mỗi app vẫn ghi sổ của CHÍNH nó như trước giờ. */
@@ -2455,7 +2690,7 @@ function khungHien(){
     KH.el.innerHTML = '<div class="kh-hd"></div><div class="kh-than"><div class="kh-cho"><i></i>Đang mở…</div></div>';
     D.body.appendChild(KH.el);
   }
-  var key = khungKey(), ten = A.tab === 'gn' ? 'Gà Nòi' : key === 'cgp' ? 'Cân Gà Pro' : 'Cân gà · trong Gà Nòi', k = kem();
+  var key = khungKey(), gnTen = gnNguon() === 'qtc' ? 'Gà Nòi QTC' : 'Gà Nòi QT', ten = A.tab === 'gn' ? gnTen : key === 'cgp' ? 'Cân Gà Pro' : 'Cân gà · trong ' + gnTen, k = kem();
   var hai = A.tab === 'can' && coGn() && k.canga;
   KH.el.querySelector('.kh-hd').innerHTML = '<b>' + (A.tab === 'gn' ? '🐓 ' : '⚖️ ') + ten + '</b>'
     + (hai ? '<div class="tabs2" style="margin:0"><button type="button" data-a="canNguon" data-c="cgp" class="' + (key === 'cgp' ? 'chon' : '') + '">Cân Gà Pro</button><button type="button" data-a="canNguon" data-c="gn" class="' + (key === 'gn' ? 'chon' : '') + '">Trong Gà Nòi</button></div>' : '')
@@ -2471,7 +2706,7 @@ function khungHien(){
 /* [BANCHUNG] bộ 3 app gà cùng 1 tài khoản: lối sang Gà Nòi (thư mục cha) và Cân Gà Pro */
 function theBo3(){
   return '<div class="card tg-bo3"><h2>🔗 Bộ 3 app gà</h2><p class="nho">Trại Gà Pro · Gà Nòi · Cân Gà Pro dùng <b>chung 1 tài khoản</b>. Còn hạn <b>Gà Nòi</b> hoặc <b>Cân Gà Pro</b> là Trại tự mở theo cùng hạn, không trả thêm. Đàn gà dùng chung với Gà Nòi; bán bằng Cân Gà Pro (chọn đúng đàn) là Trại tự trừ số con, cộng doanh thu.</p>'
-    + '<div class="bar"><a class="btn" href="../">🐓 Mở Gà Nòi</a><a class="btn" href="../../can-ga-pro/">⚖️ Mở Cân Gà Pro</a></div></div>';
+    + '<div class="bar"><a class="btn" href="' + URL_APP[gnNguon()] + '">🐓 Mở ' + (gnNguon() === 'qtc' ? 'Gà Nòi QTC' : 'Gà Nòi') + '</a><a class="btn" href="' + URL_APP.cgp + '">⚖️ Mở Cân Gà Pro</a></div></div>';
 }
 function veCai(){
   var tho = laTho(), h = '<div id="tg-the"></div>' + theBo3();
@@ -2690,6 +2925,16 @@ Wn.TGP.docDanRaw = docDanRaw; Wn.TGP.luuDanRaw = luuDanRaw; Wn.TGP.apTheme = apT
 Wn.TGP.tinhTienTrai = tinhTienTrai; Wn.TGP.veThem = veThem; Wn.TGP.canNguon = canNguon; Wn.TGP.KH = KH;
 Wn.TGP.coChiChung = coChiChung; Wn.TGP.gvKho = gvKho; Wn.TGP.chungTrai = chungTrai; Wn.TGP.moChiChung = moChiChung;
 Wn.TGP.nhanPhieu = nhanPhieu; Wn.TGP.luuVe = luuVe; Wn.TGP.dsPhieu = dsPhieu;
+/* [VAOTRAI] Trại là app chính: mở Gà Nòi QT, Gà Nòi QTC hay Cân Gà Pro là vào thẳng Trại (app kia tự chuyển, xem dấu tgp_vao_v1).
+   Bấm lối mở riêng app gà ở đây ⇒ đánh dấu phiên tgp_goc để app đó ở lại, không quay về Trại. Trại mở lại ⇒ xoá dấu. */
+try{ sessionStorage.removeItem('tgp_goc'); }catch(e){}
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if(!a) return;
+  try{
+    var u = new URL(a.getAttribute('href'), location.href);
+    if(u.origin === location.origin && /^\/(GA-NOI|MINH-TRI|can-ga-pro)\/(index\.html)?$/.test(u.pathname)) sessionStorage.setItem('tgp_goc', '1');
+  }catch(e2){}
+}, true);
 napTatCa(); apTheme();
 /* máy này từng đăng nhập ⇒ chờ bản lứa trên máy chủ rồi mới tự tạo lứa (tránh tạo lứa trùng); mất mạng quá 12 giây thì thôi chờ */
 try{ if(localStorage.getItem('tgp_chu_v1')){ A.choLua = true; setTimeout(function(){ if(!A.uid && A.choLua){ A.choLua = false; hoaGiai(); ve(); } }, 12000); } }catch(e){}
@@ -2751,8 +2996,8 @@ var BAI = [
     'Đăng nhập cùng tài khoản trên nhiều máy: mọi máy khớp nhau từng con số — mọi lứa (cả lứa đã xong), nhật ký, cân mẫu, chi phí, phiếu bán, kho cám thuốc, cài đặt trại, danh sách đàn. Máy khác sửa là máy này thấy ngay khi có mạng.\n2 máy ghi cùng lúc không mất dữ liệu: app tự gộp. Mất mạng vẫn dùng bình thường, có mạng tự gửi lên.\nRiêng từng máy (không đồng bộ, đúng ý): chế độ thợ của máy đó, thẻ đang mở, lịch sử hỏi Trợ lý.\nThấy số lạ: nhắn Hỗ trợ — bên quản trị xem được sổ trại của bạn để kiểm và sửa giúp.' },
   { id:'goi', ten:'Mua gói, gia hạn: đi kèm Gà Nòi / Cân Gà Pro', tu:'mua goi gia han het han dung thu tra tien bao nhieu gia ban chung di kem bo 3 ga noi can ga pro khoa mo app', nd:
     'Trại Gà Pro đi kèm Gà Nòi và Cân Gà Pro, cùng 1 tài khoản (cùng email):\n• Còn hạn Gà Nòi hoặc Cân Gà Pro ⇒ Trại tự mở theo hạn xa nhất, không trả thêm. Thẻ tài khoản ở Thêm → ⚙️ Cài đặt ghi "đi kèm Gà Nòi" hoặc "đi kèm Cân Gà Pro".\n• Hết hạn ⇒ gia hạn Gà Nòi hoặc Cân Gà Pro bằng đúng email này; duyệt xong Trại tự mở sau vài giây (hoặc bấm 🔄 Kiểm tra lại).\n• Chưa dùng app gà nào ⇒ Trại cho dùng thử như thường.\n• Hết hạn chỉ khoá màn hình, dữ liệu trại vẫn còn nguyên.\nCân gà và Gà Nòi mở ngay trong Trại (xem bài "Trại là app chính"). Mở riêng từng app: Thêm → 🔗 Một tài khoản, đủ 3 app.', chi:'bo3' },
-  { id:'appchinh', ten:'Trại là app chính: Cân gà, Gà Nòi ở đâu', tu:'app chinh can ga pro ga noi o dau mo can tinh lieu thuoc thanh duoi nut vang the tien them cong cu cai dat tro ly', nd:
-    'Thanh dưới cùng: 🏠 Hôm nay · 🐔 Đàn · ⚖️ Cân (nút vàng ở giữa) · 📦 Kho · ▦ Thêm.\n• ⚖️ Cân: mở cân gà ngay trong Trại. Tài khoản có Cân Gà Pro ⇒ mở Cân Gà Pro; chỉ có Gà Nòi ⇒ mở cân có sẵn trong Gà Nòi. Có cả hai ⇒ chọn ở đầu màn cân, máy nhớ lựa chọn.\n• Gà Nòi (lịch thuốc, tính liều): Thêm → Thuốc, tính liều.\n• Đây là ĐÚNG app Cân Gà Pro / Gà Nòi chạy bên trong, cùng tài khoản: sổ cân, phiếu, khách, lịch thuốc vẫn là của chính app đó, không đổi con số nào. Bán xong, Trại tự trừ số con như cũ.\n• Bấm lần đầu mới tải (vài giây), sau đó chuyển qua lại tức thì. Nút ↻ tải lại, “Mở riêng ↗” mở app đó riêng.\n• Thẻ xanh đầu trang Hôm nay (chỉ chủ thấy): tiền cả trại tới hôm nay, nếu bán hết đàn đang nuôi, số con đang nuôi. Cùng 1 phép tính với 💰 Lời lỗ cả trại ở Đàn.\n• Trợ lý, Cài đặt, Lời lỗ cả trại, Chi chung, Lịch riêng, Gửi báo cáo, Người làm: ở mục Thêm.\n• Máy thợ: không có nút Cân, không mở Gà Nòi.', chi:'appchinh' },
+  { id:'appchinh', ten:'Trại là app chính: Cân gà, Gà Nòi ở đâu', tu:'app chinh can ga pro ga noi o dau mo can tinh lieu thuoc thanh duoi nut vang the tien them cong cu cai dat tro ly vao thang trai mo app vao trai mo rieng qtc qt hay qtc lich qtc dung app nao', nd:
+    'Mở Gà Nòi QT, Gà Nòi QTC hay Cân Gà Pro là vào thẳng Trại (từ lần thứ hai, sau khi máy đã mở Trại một lần). Muốn dùng app cũ như trước: Thêm → bấm “Mở riêng” — app đó ở lại cho tới khi tắt hẳn app. Trại hết hạn hoặc bị khoá thì các app đó mở như cũ.\n• Trại theo ĐÚNG app Gà Nòi anh mở: vào từ Gà Nòi QTC ⇒ lịch thuốc, tên thuốc, liều, nút Thuốc tính liều đều là của QTC; vào từ Gà Nòi QT ⇒ của QT. Vào từ Cân Gà Pro ⇒ app Gà Nòi tài khoản có; có cả 2 thì theo app Gà Nòi máy này vừa mở Trại. Tên app ghi ở ô Thêm → Thuốc, tính liều.\nThanh dưới cùng: 🏠 Hôm nay · 🐔 Đàn · ⚖️ Cân (nút vàng ở giữa) · 📦 Kho · ▦ Thêm.\n• ⚖️ Cân: mở cân gà ngay trong Trại. Tài khoản có Cân Gà Pro ⇒ mở Cân Gà Pro; chỉ có Gà Nòi ⇒ mở cân có sẵn trong Gà Nòi. Có cả hai ⇒ chọn ở đầu màn cân, máy nhớ lựa chọn.\n• Gà Nòi (lịch thuốc, tính liều): Thêm → Thuốc, tính liều.\n• Đây là ĐÚNG app Cân Gà Pro / Gà Nòi chạy bên trong, cùng tài khoản: sổ cân, phiếu, khách, lịch thuốc vẫn là của chính app đó, không đổi con số nào. Bán xong, Trại tự trừ số con như cũ.\n• Bấm lần đầu mới tải (vài giây), sau đó chuyển qua lại tức thì. Nút ↻ tải lại, “Mở riêng ↗” mở app đó riêng.\n• Thẻ xanh đầu trang Hôm nay (chỉ chủ thấy): tiền cả trại tới hôm nay, nếu bán hết đàn đang nuôi, số con đang nuôi. Cùng 1 phép tính với 💰 Lời lỗ cả trại ở Đàn.\n• Trợ lý, Cài đặt, Lời lỗ cả trại, Chi chung, Lịch riêng, Gửi báo cáo, Người làm: ở mục Thêm.\n• Máy thợ: không có nút Cân, không mở Gà Nòi.', chi:'appchinh' },
   { id:'lamgiup', ten:'Trợ lý làm giúp bằng giọng nói', tu:'lam giup giong noi noi mic', nd:
     'Thẻ 🤖 Trợ lý → Làm giúp. Bấm 🎤 nói "chuồng 1 chết 3 con, ăn 2 bao cám, uống 60 lít nước" ⇒ app mở sẵn phiếu nhật ký đã điền, xem lại rồi bấm Lưu. Nói "cân 10 con được 12 ký rưỡi" ⇒ mở phiếu cân mẫu.' }
 ];
@@ -2809,6 +3054,11 @@ function traLoi(cau){
   if(coTu(k, ['cach ', 'lam sao', 'o dau', 'huong dan', 'the nao de', 'bam gi', 'chi toi', 'la gi', 'chia sao', 'chia the nao', 'tinh sao', 'tinh the nao', 'nghia la'])){
     var bai = timBai(k);
     if(bai) return '📘 ' + bai.ten + '\n' + bai.nd + (CHI[bai.chi] ? '\n\n👉 Bấm "Chỉ tận tay" ở mục Hướng dẫn để app tô sáng từng nút.' : '');
+  }
+  /* [VAOTRAI] hỏi sao mở app gà lại vào Trại, mở riêng, Trại theo Gà Nòi QT hay QTC ⇒ bài 'appchinh' (trước nhánh tiền: "lại" ≠ "lãi") */
+  if(coTu(k, ['vao thang trai', 'mo app vao trai', 'lai vao trai', 'mo rieng', 'qt hay qtc', 'qtc hay qt', 'theo qtc', 'lich qtc', 'dung app nao', 'app nao'])){
+    var bv = BAI.filter(function(x){ return x.id === 'appchinh'; })[0];
+    if(bv) return '📘 ' + bv.ten + '\n' + bv.nd;
   }
   /* [BANCHUNG] hỏi về gói, gia hạn, dùng thử, bán chung ⇒ bài 'goi' */
   if(coTu(k, ['gia han', 'mua goi', 'goi trai', 'goi thang', 'dung thu', 'di kem', 'tai khoan', 'ban chung', 'tien app', 'phi app', 'mat phi', 'tra them', 'mien phi', 'bo 3', 'khoa app', 'app bi khoa'])){
@@ -3011,7 +3261,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimesta
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 window.__cgpChay = true;
-const APP = "trai", TEN = "Trại Gà Pro", APP_VER = "2026-12-17-TGP2";
+const APP = "trai", TEN = "Trại Gà Pro", APP_VER = "2026-12-17-TGP3";
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3145,7 +3395,7 @@ function kemHtml(){
     + '<div class="cgp-bao v" style="margin:8px 0 0">' + (k
       ? "Trại Gà Pro đang mở theo hạn của <b>" + k + "</b>. Gia hạn " + k + " là Trại tự gia hạn theo, không phải trả thêm."
       : "Tài khoản này còn hạn dùng <b>Gà Nòi</b> hoặc <b>Cân Gà Pro</b> là Trại Gà Pro tự mở, cùng hạn, không phải trả thêm. Mua hoặc gia hạn một trong hai app bằng <b>đúng email này</b>.") + "</div>"
-    + '<a class="cgp-b pri" href="../">🐓 Mở Gà Nòi</a><a class="cgp-b" href="../../can-ga-pro/">⚖️ Mở Cân Gà Pro</a>'
+    + '<a class="cgp-b pri" href="../../GA-NOI/">🐓 Mở Gà Nòi</a><a class="cgp-b" href="../../can-ga-pro/">⚖️ Mở Cân Gà Pro</a>'
     + '<div class="cgp-hint">Gia hạn xong, app này tự mở sau vài giây — hoặc bấm 🔄 Kiểm tra lại.</div></div>';
 }
 function moTaSt(st){
@@ -3410,12 +3660,13 @@ async function khoa(st){
   if(G.cfg == null) await napBill();
   if(!G.u) return;
   if(G.cfg && G.cfg.enforce === false) return moApp(st, true);
-  G.mo = false; clearTimeout(G.henHet);
+  G.mo = false; clearTimeout(G.henHet); vaoTrai(false);
   if(G.cong === "giahan" || G.cong === "xacminh") { if(G.cong === "giahan" && G.veGH !== moTaSt(st)) veGiaHan(); return; }
   G.tuNguyen = false; hienGiaHan(false);
 }
+function vaoTrai(on){ try{ if(on) localStorage.setItem("tgp_vao_v1", "1"); else localStorage.removeItem("tgp_vao_v1"); }catch(e){} }
 function moApp(st, mien){
-  const truoc = G.mo; G.mo = true;
+  const truoc = G.mo; G.mo = true; vaoTrai(true);
   luuGP();
   if(congMo()){
     if(G.cong === "giahan" && G.tuNguyen){ if(G.veGH !== moTaSt(st)) veGiaHan(); }
@@ -3891,7 +4142,7 @@ setInterval(() => { if(!document.hidden && G.u){ danhGia(); if(Date.now() - (G.l
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const APP_ID = "trai", APP_VERSION = "2026-12-17-TGP2";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
+const APP_ID = "trai", APP_VERSION = "2026-12-17-TGP3";   /* = APP_VER của cổng tài khoản (số bản app Quản Trị đọc) */
 const FB = { apiKey:"AIzaSyA_kjQ-CdASRkf50Glz3kQajlkD5qGWC4k", authDomain:"so-no-cc57a.firebaseapp.com",
   projectId:"so-no-cc57a", storageBucket:"so-no-cc57a.firebasestorage.app",
   messagingSenderId:"571694791559", appId:"1:571694791559:web:8e409728a520e2d370b122" };
@@ -3971,7 +4222,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, setDoc, writeBatch, onSnapshot, serverTimestamp, increment, Bytes } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const GT = { app:"trai", fbTen:"[DEFAULT]", buildMac:"2026-12-17-TGP2", ver:"GTT3" };
+const GT = { app:"trai", fbTen:"[DEFAULT]", buildMac:"2026-12-17-TGP3", ver:"GTT3" };
 if (window.__GTT__) return;
 const API = window.__GTT__ = { ver: GT.ver, app: GT.app };
 const PROJ = "so-no-cc57a";
@@ -4537,7 +4788,7 @@ import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 (function(){
 "use strict";
-const KX = { app:"trai", fbTen:"[DEFAULT]", ten:"Trại Gà Pro", buildMac:"2026-12-17-TGP2", ver:"KX1" };
+const KX = { app:"trai", fbTen:"[DEFAULT]", ten:"Trại Gà Pro", buildMac:"2026-12-17-TGP3", ver:"KX1" };
 if (window.__KX1__) return;
 const API = window.__KX1__ = { ver: KX.ver, app: KX.app };
 const PROJ = "so-no-cc57a", CHU = "cuahangminhtri1@gmail.com", HOT = "0977823979", K_CN = "kx1_cn_" + KX.app;
